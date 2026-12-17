@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-enum Section { top, about, path, projects, skills, contact }
+/// Page sections, in the order they appear on the page.
+enum Section { top, projects, services, about, path, skills, feedback, contact }
 
 class MainpageController extends GetxController {
   static const topBarHeight = 68.0;
@@ -17,9 +18,22 @@ class MainpageController extends GetxController {
   /// The section currently under the top bar, highlighted in the navigation.
   final Rx<Section> active = Section.top.obs;
 
-  /// Technology the projects list is filtered by; null shows all projects.
-  /// Skills set it too, so a skill can jump to the projects that use it.
-  final RxnString projectFilter = RxnString();
+  /// Project opened in the projects list. Null opens the first one.
+  final RxnString selectedProject = RxnString();
+
+  /// Opens a project and scrolls to it (used by the hero proof line).
+  void showProject(String id) {
+    selectedProject.value = id;
+    // The list scrolls under a still mouse; don't let that hover pick
+    // another project.
+    _hoverPausedUntil = DateTime.now().add(const Duration(milliseconds: 1200));
+    scrollTo(Section.projects);
+  }
+
+  DateTime _hoverPausedUntil = DateTime(0);
+
+  /// False right after [showProject], while the page is still scrolling.
+  bool get hoverSelectAllowed => DateTime.now().isAfter(_hoverPausedUntil);
 
   /// Index of the selected point in the career tree; -1 picks the current one.
   final RxInt selectedPathIndex = (-1).obs;

@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:my_portfolio/app/core/constants/constant_url.dart';
 import 'package:my_portfolio/app/core/constants/strings_assets_constants.dart';
 import 'package:my_portfolio/app/core/design/palette.dart';
 import 'package:my_portfolio/app/core/utils/theme_util.dart';
 import 'package:my_portfolio/app/core/utils/translation_util.dart';
 import 'package:my_portfolio/app/modules/mainpage/controllers/mainpage_controller.dart';
+import 'package:my_portfolio/app/modules/mainpage/views/shared.dart';
 
 Map<Section, String> navLabels() => {
+      Section.projects: StringsAssetsConstants.navProjects,
+      Section.services: StringsAssetsConstants.navServices,
       Section.about: StringsAssetsConstants.navAbout,
       Section.path: StringsAssetsConstants.navPath,
-      Section.projects: StringsAssetsConstants.navProjects,
       Section.skills: StringsAssetsConstants.navSkills,
       Section.contact: StringsAssetsConstants.navContact,
     };
@@ -20,7 +23,7 @@ class TopBar extends GetView<MainpageController> {
   @override
   Widget build(BuildContext context) {
     final p = Palette.of(context);
-    final compact = MediaQuery.sizeOf(context).width < 900;
+    final compact = MediaQuery.sizeOf(context).width < 1100;
     return Container(
       height: MainpageController.topBarHeight,
       decoration: BoxDecoration(
@@ -47,6 +50,8 @@ class TopBar extends GetView<MainpageController> {
                 const SizedBox(width: 4),
               ],
               const _ThemeToggle(),
+              const SizedBox(width: 8),
+              const _CvButton(),
               if (compact)
                 IconButton(
                   tooltip: StringsAssetsConstants.menu,
@@ -179,6 +184,31 @@ class LanguageSwitcher extends StatelessWidget {
                 ),
             ],
           )),
+    );
+  }
+}
+
+/// Always-visible CV link, so recruiters never have to look for it.
+class _CvButton extends StatelessWidget {
+  const _CvButton();
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    return Tooltip(
+      message: StringsAssetsConstants.downloadCv,
+      child: OutlinedButton.icon(
+        onPressed: () => openUrl(UrlsConstants.cvUrl),
+        icon: const Icon(Icons.download_outlined, size: 16),
+        label: Text(StringsAssetsConstants.cvShort),
+        style: OutlinedButton.styleFrom(
+          foregroundColor: p.ink,
+          minimumSize: const Size(0, 36),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          side: BorderSide(color: p.mist, width: 1.5),
+          textStyle: AppType.label(context).copyWith(fontSize: 14),
+        ),
+      ),
     );
   }
 }

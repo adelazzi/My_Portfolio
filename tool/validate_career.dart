@@ -54,6 +54,19 @@ void main() {
     checkLanguages(p.title, 'project "${p.id}" title');
     checkLanguages(p.summary, 'project "${p.id}" summary');
   }
+  for (final p in data.projects) {
+    checkLanguages(p.role, 'project "${p.id}" role');
+  }
+  for (final sv in data.services) {
+    checkLanguages(sv.title, 'service "${sv.title.of('en')}" title');
+    checkLanguages(sv.text, 'service "${sv.title.of('en')}" text');
+  }
+  for (final t in data.testimonials) {
+    checkLanguages(t.quote, 'testimonial from ${t.name}');
+  }
+  for (final h in data.highlights) {
+    checkLanguages(h.text, 'highlight "${h.text.of('en')}"');
+  }
   for (final r in data.roles) {
     checkLanguages(r.title, 'role since ${r.since}');
   }

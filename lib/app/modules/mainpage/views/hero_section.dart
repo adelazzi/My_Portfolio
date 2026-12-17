@@ -7,6 +7,7 @@ import 'package:my_portfolio/app/core/constants/strings_assets_constants.dart';
 import 'package:my_portfolio/app/core/design/palette.dart';
 import 'package:my_portfolio/app/data/career_data.dart';
 import 'package:my_portfolio/app/data/career_repository.dart';
+import 'package:my_portfolio/app/modules/mainpage/controllers/mainpage_controller.dart';
 import 'package:my_portfolio/app/modules/mainpage/views/shared.dart';
 
 class HeroSection extends StatelessWidget {
@@ -16,10 +17,13 @@ class HeroSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final wide = Layout.isWide(context);
     final p = Palette.of(context);
+    final page = Get.find<MainpageController>();
 
     final intro = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        const _AvailableBadge(),
+        const SizedBox(height: 24),
         Semantics(
           header: true,
           child: Text(
@@ -27,7 +31,10 @@ class HeroSection extends StatelessWidget {
             style: AppType.display(context),
           ),
         ),
-        const SizedBox(height: 28),
+        const SizedBox(height: 24),
+        Text(StringsAssetsConstants.heroTitle,
+            style: AppType.h3(context).copyWith(color: p.forest)),
+        const SizedBox(height: 10),
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 560),
           child: Text(StringsAssetsConstants.heroIntro, style: AppType.lead(context)),
@@ -38,8 +45,8 @@ class HeroSection extends StatelessWidget {
           runSpacing: 12,
           children: [
             FilledButton(
-              onPressed: () => openUrl('mailto:${UrlsConstants.email}'),
-              child: Text(StringsAssetsConstants.emailMe),
+              onPressed: () => page.scrollTo(Section.contact),
+              child: Text(StringsAssetsConstants.startProject),
             ),
             OutlinedButton(
               onPressed: () => openUrl(UrlsConstants.cvUrl),
@@ -47,15 +54,13 @@ class HeroSection extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 28),
-        Text(StringsAssetsConstants.location, style: AppType.label(context)),
-        const SizedBox(height: 2),
-        Text(StringsAssetsConstants.from, style: AppType.caption(context)),
+        const SizedBox(height: 32),
+        const _ProofLine(),
       ],
     );
 
     return SectionFrame(
-      top: 88,
+      top: 72,
       child: wide
           ? Row(
               crossAxisAlignment: CrossAxisAlignment.end,
@@ -69,13 +74,90 @@ class HeroSection extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 intro,
-                const SizedBox(height: 48),
+                const SizedBox(height: 40),
                 Divider(color: p.mist),
-                const SizedBox(height: 28),
+                const SizedBox(height: 24),
                 const RoleThreads(),
               ],
             ),
     );
+  }
+}
+
+/// "Available for jobs and freelance projects", with a green dot.
+class _AvailableBadge extends StatelessWidget {
+  const _AvailableBadge();
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: p.forest.withValues(alpha: 0.10),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 8,
+            height: 8,
+            decoration: BoxDecoration(color: p.forest, shape: BoxShape.circle),
+          ),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(StringsAssetsConstants.available,
+                style: AppType.label(context).copyWith(fontSize: 14, color: p.forest)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Short proof points from career.json "highlights"; each one jumps to its project
+/// or path entry.
+class _ProofLine extends StatelessWidget {
+  const _ProofLine();
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final page = Get.find<MainpageController>();
+    final repo = CareerRepository.to;
+    return Obx(() {
+      final data = repo.data.value;
+      final lang = repo.lang.value;
+      if (data.highlights.isEmpty) return const SizedBox.shrink();
+      return Wrap(
+        spacing: 20,
+        runSpacing: 10,
+        children: [
+          for (final h in data.highlights)
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(width: 6, height: 6, color: p.brass),
+                const SizedBox(width: 8),
+                InlineLink(
+                  label: h.text.of(lang),
+                  style: AppType.label(context).copyWith(fontSize: 14, color: p.inkSoft),
+                  onTap: () {
+                    if (h.project != null) {
+                      page.showProject(h.project!);
+                    } else if (h.path != null) {
+                      final i = data.path.indexWhere((e) => e.id == h.path);
+                      if (i >= 0) page.selectedPathIndex.value = i;
+                      page.scrollTo(Section.path);
+                    }
+                  },
+                ),
+              ],
+            ),
+        ],
+      );
+    });
   }
 }
 

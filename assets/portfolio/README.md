@@ -36,7 +36,8 @@ Languages: `en`, `ar`, `fr`, `ru`.
 ## `photo`
 
 Path to your portrait, shown next to the About text. Leave it `null` to show
-the text alone.
+the text alone. When you have a professional photo, put it in `assets/images/`
+and write its path here.
 
 ```json
 "photo": "assets/images/me.jpg"
@@ -107,6 +108,7 @@ in the order listed:
 | `image` | no | `"assets/images/projects/name.jpg"`, about 1600 px wide |
 | `tech` | no | `["Flutter", "Firebase"]` |
 | `award` | no | Prize, recognition or milestone (like "2nd edition"), shown in gold |
+| `role` | no | What you did on it: `"CTO, built the whole platform"`. Shown as "My role" |
 | `status` | no | `"live"` for a product that is in production. Shows a green "Live" badge |
 | `featured` | no | `true` pins the project to the top of the list and opens it first |
 | `links` | no | Same shape as in `path` |
@@ -116,10 +118,11 @@ New images go in `assets/images/projects/`. Keep them under about 300 KB.
 ## `skills`
 
 ```json
-{ "name": "Flutter", "area": "Frontend", "level": "daily" }
+{ "name": "Flutter", "area": { "en": "Mobile and web", "ar": "الموبايل والويب" }, "level": "daily" }
 ```
 
-`level` is `daily` (first column, larger) or `familiar` (second column).
+`level` is `daily` (shown in bold) or `familiar` (regular text). Each `area`
+becomes a column, in the order it first appears.
 
 ## `roles`: the lines in the hero
 
@@ -128,3 +131,37 @@ New images go in `assets/images/projects/`. Keep them under about 300 KB.
 ```
 
 Each role is drawn from its `since` year to today. The most recent one is gold.
+
+## `highlights`: the proof line in the hero
+
+Three or four short facts under the hero buttons. Each one opens a project
+(`"project": "<id>"`) or a point on the path (`"path": "<id>"`).
+
+```json
+{ "text": { "en": "DHPay live on Google Play" }, "project": "dhpay" }
+```
+
+## `services`: "What I can do for you"
+
+One card per service. `proof` lists project ids shown as "See it" links.
+
+```json
+{ "title": { "en": "Apps and websites" }, "text": { "en": "..." }, "proof": ["dhpay"] }
+```
+
+## `testimonials`: client quotes
+
+The section stays hidden while this list is empty. Add a quote and it appears.
+
+```json
+{
+  "quote": { "en": "Adel delivered our app on time..." },
+  "name": "Client name",
+  "role": { "en": "Founder, Company" },
+  "link": "https://www.linkedin.com/in/..."
+}
+```
+
+`role` and `link` are optional.
+
+Skill `name` and `area` can also be one string per language, like other text.

@@ -135,6 +135,7 @@ class Project {
     this.image,
     this.tech = const [],
     this.award,
+    this.role,
     this.links = const [],
     this.live = false,
     this.featured = false,
@@ -147,6 +148,9 @@ class Project {
   final String? image;
   final List<String> tech;
   final LocalizedText? award;
+
+  /// What Adel did on it: "CTO, built the whole platform".
+  final LocalizedText? role;
   final List<CareerLink> links;
 
   /// `"status": "live"`: the product is in production and shows a Live badge.
@@ -161,9 +165,37 @@ enum SkillLevel { daily, familiar }
 class Skill {
   const Skill({required this.name, required this.area, required this.level});
 
-  final String name;
-  final String area;
+  final LocalizedText name;
+  final LocalizedText area;
   final SkillLevel level;
+}
+
+/// A card in "What I can do for you". `proof` holds project ids.
+class Service {
+  const Service({required this.title, required this.text, this.proof = const []});
+
+  final LocalizedText title;
+  final LocalizedText text;
+  final List<String> proof;
+}
+
+/// A short quote from a client. The section stays hidden while there are none.
+class Testimonial {
+  const Testimonial({required this.quote, required this.name, this.role, this.link});
+
+  final LocalizedText quote;
+  final String name;
+  final LocalizedText? role;
+  final String? link;
+}
+
+/// One item of the proof line in the hero. Points to a project or a path entry.
+class Highlight {
+  const Highlight({required this.text, this.project, this.path});
+
+  final LocalizedText text;
+  final String? project;
+  final String? path;
 }
 
 class Role {
@@ -182,10 +214,17 @@ class CareerData {
     required this.skills,
     required this.warnings,
     this.photo,
+    this.services = const [],
+    this.testimonials = const [],
+    this.highlights = const [],
   });
 
   static const empty = CareerData(
       tracks: [], roles: [], path: [], projects: [], skills: [], warnings: []);
+
+  final List<Service> services;
+  final List<Testimonial> testimonials;
+  final List<Highlight> highlights;
 
   /// Portrait shown in the About section; null hides it.
   final String? photo;
@@ -332,6 +371,7 @@ class CareerData {
             .whereType<String>()
             .toList(),
         award: LocalizedText.tryParse(p['award']),
+        role: LocalizedText.tryParse(p['role']),
         links: linksOf(p['links'], 'project "$id"'),
         live: p['status'] == 'live',
         featured: p['featured'] == true,
@@ -344,18 +384,71 @@ class CareerData {
 
     final skills = <Skill>[];
     for (final s in listOf('skills')) {
-      final name = s['name'];
+      final name = LocalizedText.tryParse(s['name']);
       final level = s['level'] == 'daily'
           ? SkillLevel.daily
           : s['level'] == 'familiar'
               ? SkillLevel.familiar
               : null;
-      if (name is! String || level == null) {
-        warnings.add('skill "${name ?? '?'}" skipped: "level" must be daily or familiar');
+      if (name == null || level == null) {
+        warnings.add('skill "${name?.of('en') ?? '?'}" skipped: needs "name", and "level" must be daily or familiar');
         continue;
       }
       skills.add(Skill(
-          name: name, area: s['area'] is String ? s['area'] as String : '', level: level));
+          name: name,
+          area: LocalizedText.tryParse(s['area']) ?? const LocalizedText({'en': ''}),
+          level: level));
+    }
+
+    final projectIds = projects.map((p) => p.id).toSet();
+
+    final services = <Service>[];
+    for (final s in listOf('services')) {
+      final title = LocalizedText.tryParse(s['title']);
+      final text = LocalizedText.tryParse(s['text']);
+      if (title == null || text == null) {
+        warnings.add('services: every service needs "title" and "text"');
+        continue;
+      }
+      final proof = (s['proof'] is List ? s['proof'] as List : const []).whereType<String>().toList();
+      for (final id in proof.where((id) => !projectIds.contains(id))) {
+        warnings.add('service "${title.of('en')}": no project with id "$id"');
+      }
+      services.add(Service(title: title, text: text, proof: proof.where(projectIds.contains).toList()));
+    }
+
+    final testimonials = <Testimonial>[];
+    for (final t in listOf('testimonials')) {
+      final quote = LocalizedText.tryParse(t['quote']);
+      final name = t['name'];
+      if (quote == null || name is! String) {
+        warnings.add('testimonials: every quote needs "quote" and "name"');
+        continue;
+      }
+      testimonials.add(Testimonial(
+        quote: quote,
+        name: name,
+        role: LocalizedText.tryParse(t['role']),
+        link: t['link'] is String ? t['link'] as String : null,
+      ));
+    }
+
+    final highlights = <Highlight>[];
+    for (final h in listOf('highlights')) {
+      final text = LocalizedText.tryParse(h['text']);
+      final project = h['project'] is String ? h['project'] as String : null;
+      final pathId = h['path'] is String ? h['path'] as String : null;
+      if (text == null) {
+        warnings.add('highlights: every item needs "text"');
+        continue;
+      }
+      if (project != null && !projectIds.contains(project)) {
+        warnings.add('highlight "${text.of('en')}": no project with id "$project"');
+      }
+      if (pathId != null && !ids.contains(pathId)) {
+        warnings.add('highlight "${text.of('en')}": no path entry with id "$pathId"');
+      }
+      highlights.add(Highlight(text: text, project: project, path: pathId));
     }
 
     return CareerData(
@@ -366,6 +459,9 @@ class CareerData {
       skills: skills,
       warnings: warnings,
       photo: json['photo'] is String ? json['photo'] as String : null,
+      services: services,
+      testimonials: testimonials,
+      highlights: highlights,
     );
   }
 }

@@ -7,75 +7,47 @@ import 'package:my_portfolio/app/data/career_repository.dart';
 import 'package:my_portfolio/app/modules/mainpage/controllers/mainpage_controller.dart';
 import 'package:my_portfolio/app/modules/mainpage/views/shared.dart';
 
-/// Projects as a release index: every project listed at once, a live preview
-/// beside the list on wide screens, and filters built from each project's tech.
-class ProjectsSection extends StatefulWidget {
+/// "What I've built": every project listed at once, with a live preview beside
+/// the list on wide screens. Featured projects come first.
+class ProjectsSection extends GetView<MainpageController> {
   const ProjectsSection({super.key});
 
-  @override
-  State<ProjectsSection> createState() => _ProjectsSectionState();
-}
-
-class _ProjectsSectionState extends State<ProjectsSection> {
-  String? _selectedId;
-
   static bool _twoPane(BuildContext context) => MediaQuery.sizeOf(context).width >= 900;
-
-  /// Technologies with how many projects use them, most used first.
-  List<MapEntry<String, int>> _techCounts(List<Project> projects) {
-    final counts = <String, int>{};
-    for (final p in projects) {
-      for (final t in p.tech.toSet()) {
-        counts[t] = (counts[t] ?? 0) + 1;
-      }
-    }
-    return counts.entries.toList()
-      ..sort((a, b) => b.value != a.value ? b.value.compareTo(a.value) : a.key.compareTo(b.key));
-  }
 
   @override
   Widget build(BuildContext context) {
     final repo = CareerRepository.to;
-    final page = Get.find<MainpageController>();
     return SectionFrame(
       top: 120,
       child: Obx(() {
         final all = repo.data.value.projects;
         final lang = repo.lang.value;
-        final filter = page.projectFilter.value;
-        final visible = filter == null ? all : all.where((p) => p.tech.contains(filter)).toList();
+        final selectedId = controller.selectedProject.value;
         final twoPane = _twoPane(context);
 
-        // Keep the selection inside the current filter. On phones nothing is
-        // open until a row is tapped, except the newest project to start with.
+        // On phones nothing is open after a row is closed (''), except the
+        // first project to start with.
         Project? selected;
-        for (final p in visible) {
-          if (p.id == _selectedId) selected = p;
+        for (final p in all) {
+          if (p.id == selectedId) selected = p;
         }
-        if (selected == null && visible.isNotEmpty && (twoPane || _selectedId == null)) {
-          selected = visible.first;
+        if (selected == null && all.isNotEmpty && (twoPane || selectedId == null)) {
+          selected = all.first;
         }
 
-        final filters = _Filters(
-          counts: _techCounts(all),
-          total: all.length,
-          active: filter,
-          onChanged: (f) => page.projectFilter.value = f,
-        );
         final index = Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            for (final p in visible)
+            for (final p in all)
               _IndexRow(
                 project: p,
                 lang: lang,
                 selected: p == selected,
                 expanded: !twoPane && p == selected,
                 selectOnHover: twoPane,
-                onSelect: () => setState(() {
-                  // Tapping the open row on a phone closes it.
-                  _selectedId = !twoPane && p == selected ? '' : p.id;
-                }),
+                // Tapping the open row on a phone closes it.
+                onSelect: () =>
+                    controller.selectedProject.value = !twoPane && p == selected ? '' : p.id,
               ),
             Container(height: 1, color: Palette.of(context).mist),
           ],
@@ -84,12 +56,9 @@ class _ProjectsSectionState extends State<ProjectsSection> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.end,
-              spacing: 24,
-              runSpacing: 20,
-              children: [SectionHeading(title: StringsAssetsConstants.projectsTitle), filters],
+            SectionHeading(
+              title: StringsAssetsConstants.projectsTitle,
+              intro: StringsAssetsConstants.projectsIntro,
             ),
             const SizedBox(height: 32),
             if (twoPane)
@@ -122,123 +91,6 @@ class _ProjectsSectionState extends State<ProjectsSection> {
           ],
         );
       }),
-    );
-  }
-}
-
-class _Filters extends StatelessWidget {
-  const _Filters({
-    required this.counts,
-    required this.total,
-    required this.active,
-    required this.onChanged,
-  });
-
-  final List<MapEntry<String, int>> counts;
-  final int total;
-  final String? active;
-  final ValueChanged<String?> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      container: true,
-      label: StringsAssetsConstants.filterLabel,
-      child: Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          _FilterChip(
-            label: StringsAssetsConstants.filterAll,
-            count: total,
-            selected: active == null,
-            onTap: () => onChanged(null),
-          ),
-          for (final c in counts)
-            _FilterChip(
-              label: c.key,
-              count: c.value,
-              selected: active == c.key,
-              // Tapping the active filter again goes back to all projects.
-              onTap: () => onChanged(active == c.key ? null : c.key),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class _FilterChip extends StatefulWidget {
-  const _FilterChip({
-    required this.label,
-    required this.count,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final int count;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  State<_FilterChip> createState() => _FilterChipState();
-}
-
-class _FilterChipState extends State<_FilterChip> {
-  bool _hover = false;
-  bool _focus = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = Palette.of(context);
-    final fg = widget.selected ? p.paper : p.ink;
-    return Semantics(
-      button: true,
-      selected: widget.selected,
-      label: '${widget.label}, ${widget.count}',
-      excludeSemantics: true,
-      child: FocusableActionDetector(
-        mouseCursor: SystemMouseCursors.click,
-        onShowHoverHighlight: (v) => setState(() => _hover = v),
-        onShowFocusHighlight: (v) => setState(() => _focus = v),
-        actions: {
-          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-            widget.onTap();
-            return null;
-          }),
-        },
-        child: GestureDetector(
-          onTap: widget.onTap,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 120),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: BoxDecoration(
-              color: widget.selected
-                  ? p.ink
-                  : _hover
-                      ? p.surface
-                      : Colors.transparent,
-              borderRadius: BorderRadius.circular(3),
-              border: Border.all(
-                color: _focus ? p.brass : (widget.selected ? p.ink : p.mist),
-                width: _focus ? 2 : 1,
-              ),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(widget.label,
-                    style: AppType.caption(context).copyWith(color: fg, fontWeight: FontWeight.w500)),
-                const SizedBox(width: 6),
-                Text('${widget.count}',
-                    style: AppType.caption(context)
-                        .copyWith(color: widget.selected ? p.paper.withValues(alpha: 0.7) : p.muted)),
-              ],
-            ),
-          ),
-        ),
-      ),
     );
   }
 }
@@ -286,7 +138,12 @@ class _IndexRowState extends State<_IndexRow> {
         mouseCursor: SystemMouseCursors.click,
         onShowHoverHighlight: (v) {
           setState(() => _hover = v);
-          if (v && widget.selectOnHover && !widget.selected) widget.onSelect();
+          if (v &&
+              widget.selectOnHover &&
+              !widget.selected &&
+              Get.find<MainpageController>().hoverSelectAllowed) {
+            widget.onSelect();
+          }
         },
         onShowFocusHighlight: (v) {
           setState(() => _focus = v);
@@ -470,6 +327,18 @@ class _ProjectBodyState extends State<_ProjectBody> {
         if (pr.live) ...[
           const SizedBox(height: 10),
           const _LiveBadge(long: true),
+        ],
+        if (pr.role != null) ...[
+          const SizedBox(height: 10),
+          Text.rich(
+            TextSpan(children: [
+              TextSpan(
+                text: '${StringsAssetsConstants.myRole}: ',
+                style: AppType.label(context).copyWith(color: p.muted),
+              ),
+              TextSpan(text: pr.role!.of(widget.lang), style: AppType.label(context)),
+            ]),
+          ),
         ],
         if (pr.award != null) ...[
           const SizedBox(height: 10),

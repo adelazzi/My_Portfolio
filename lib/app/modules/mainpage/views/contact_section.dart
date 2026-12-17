@@ -12,9 +12,9 @@ class ContactSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final compact = Layout.isCompact(context);
-    const direct = _DirectContact();
-    const form = _ContactForm();
+    final wide = MediaQuery.sizeOf(context).width >= 900;
+    const recruiters = _RecruiterCard();
+    const project = _ProjectCard();
     return SectionFrame(
       top: 120,
       bottom: 0,
@@ -26,19 +26,21 @@ class ContactSection extends StatelessWidget {
             intro: StringsAssetsConstants.contactIntro,
           ),
           const SizedBox(height: 40),
-          if (compact)
-            const Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [direct, SizedBox(height: 48), form],
+          if (wide)
+            const IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(flex: 4, child: recruiters),
+                  SizedBox(width: 24),
+                  Expanded(flex: 6, child: project),
+                ],
+              ),
             )
           else
-            const Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(flex: 5, child: direct),
-                SizedBox(width: 64),
-                Expanded(flex: 5, child: form),
-              ],
+            const Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [recruiters, SizedBox(height: 24), project],
             ),
           const SizedBox(height: 96),
           const _Footer(),
@@ -48,64 +50,137 @@ class ContactSection extends StatelessWidget {
   }
 }
 
-class _DirectContact extends StatelessWidget {
-  const _DirectContact();
+/// A titled panel used by both contact cards.
+class _Card extends StatelessWidget {
+  const _Card({required this.title, required this.text, required this.child});
+
+  final String title;
+  final String text;
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {
     final p = Palette.of(context);
-    final emailStyle = AppType.h2(context).copyWith(
-      fontSize: Layout.isCompact(context) ? 26 : 34,
-      color: p.forest,
+    return Container(
+      padding: EdgeInsets.all(Layout.isCompact(context) ? 20 : 28),
+      decoration: BoxDecoration(
+        color: p.surface,
+        border: Border(top: BorderSide(color: p.forest, width: 3)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(header: true, child: Text(title, style: AppType.h3(context))),
+          const SizedBox(height: 6),
+          Text(text, style: AppType.body(context)),
+          const SizedBox(height: 24),
+          child,
+        ],
+      ),
     );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: AlignmentDirectional.centerStart,
-          child: Directionality(
-            textDirection: TextDirection.ltr,
-            child: InlineLink(
-              label: UrlsConstants.email,
-              style: emailStyle,
-              onTap: () => openUrl('mailto:${UrlsConstants.email}'),
+  }
+}
+
+/// Everything a recruiter needs, with no form: CV, LinkedIn, GitHub, email.
+class _RecruiterCard extends StatelessWidget {
+  const _RecruiterCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    return _Card(
+      title: StringsAssetsConstants.forRecruiters,
+      text: StringsAssetsConstants.forRecruitersText,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          FilledButton.icon(
+            onPressed: () => openUrl(UrlsConstants.cvUrl),
+            icon: const Icon(Icons.download_outlined, size: 18),
+            label: Text(StringsAssetsConstants.downloadCv),
+          ),
+          const SizedBox(height: 16),
+          const Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: [
+              ExternalLinkButton(label: 'LinkedIn', url: UrlsConstants.linkedin),
+              ExternalLinkButton(label: 'GitHub', url: UrlsConstants.github),
+            ],
+          ),
+          const SizedBox(height: 24),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Directionality(
+              textDirection: TextDirection.ltr,
+              child: InlineLink(
+                label: UrlsConstants.email,
+                style: AppType.label(context).copyWith(fontSize: 17, color: p.forest),
+                onTap: () => openUrl('mailto:${UrlsConstants.email}'),
+              ),
             ),
           ),
-        ),
-        const SizedBox(height: 12),
-        TextButton.icon(
-          onPressed: () {
-            Clipboard.setData(const ClipboardData(text: UrlsConstants.email));
-            ScaffoldMessenger.of(context)
-              ..hideCurrentSnackBar()
-              ..showSnackBar(SnackBar(
-                content: Text(StringsAssetsConstants.copied),
-                behavior: SnackBarBehavior.floating,
-                width: 280,
-                duration: const Duration(seconds: 2),
-              ));
-          },
-          icon: Icon(Icons.copy_outlined, size: 18, color: p.muted),
-          label: Text(StringsAssetsConstants.copyEmail, style: AppType.caption(context).copyWith(color: p.ink)),
-        ),
-        const SizedBox(height: 36),
-        Wrap(
-          spacing: 28,
-          runSpacing: 12,
-          children: [
-            InlineLink(label: 'GitHub', onTap: () => openUrl(UrlsConstants.github)),
-            InlineLink(label: 'LinkedIn', onTap: () => openUrl(UrlsConstants.linkedin)),
-            InlineLink(label: StringsAssetsConstants.downloadCv, onTap: () => openUrl(UrlsConstants.cvUrl)),
-          ],
-        ),
-      ],
+          const SizedBox(height: 4),
+          TextButton.icon(
+            onPressed: () {
+              Clipboard.setData(const ClipboardData(text: UrlsConstants.email));
+              ScaffoldMessenger.of(context)
+                ..hideCurrentSnackBar()
+                ..showSnackBar(SnackBar(
+                  content: Text(StringsAssetsConstants.copied),
+                  behavior: SnackBarBehavior.floating,
+                  width: 280,
+                  duration: const Duration(seconds: 2),
+                ));
+            },
+            style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 0)),
+            icon: Icon(Icons.copy_outlined, size: 18, color: p.muted),
+            label: Text(StringsAssetsConstants.copyEmail,
+                style: AppType.caption(context).copyWith(color: p.ink)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// For clients: the project form, then Telegram and WhatsApp for those who
+/// prefer to chat.
+class _ProjectCard extends StatelessWidget {
+  const _ProjectCard();
+
+  @override
+  Widget build(BuildContext context) {
+    return _Card(
+      title: StringsAssetsConstants.forProject,
+      text: StringsAssetsConstants.forProjectText,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const _ContactForm(),
+          const SizedBox(height: 28),
+          Text(StringsAssetsConstants.preferChat, style: AppType.caption(context)),
+          const SizedBox(height: 10),
+          const Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: [
+              ExternalLinkButton(label: 'Telegram', url: UrlsConstants.telegram),
+              ExternalLinkButton(label: 'WhatsApp', url: UrlsConstants.whatsapp),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
 
 class _ContactForm extends GetView<ContactController> {
   const _ContactForm();
+
+  /// Sent to the inbox in English, whatever language the page is in.
+  static const _projectTypes = ['Mobile app', 'Website', 'Backend'];
 
   static final _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
@@ -140,14 +215,43 @@ class _ContactForm extends GetView<ContactController> {
               return null;
             },
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 20),
+          Text(StringsAssetsConstants.whatDoYouNeed, style: AppType.label(context)),
+          const SizedBox(height: 10),
+          Obx(() {
+            final labels = StringsAssetsConstants.projectTypes.split('|');
+            return Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (var i = 0; i < _projectTypes.length; i++)
+                  ChoiceChip(
+                    label: Text(i < labels.length ? labels[i].trim() : _projectTypes[i]),
+                    selected: controller.projectType.value == _projectTypes[i],
+                    showCheckmark: false,
+                    selectedColor: p.forest,
+                    backgroundColor: Colors.transparent,
+                    side: BorderSide(color: controller.projectType.value == _projectTypes[i] ? p.forest : p.mist),
+                    labelStyle: AppType.label(context).copyWith(
+                      fontSize: 14,
+                      color: controller.projectType.value == _projectTypes[i] ? p.onForest : p.ink,
+                    ),
+                    onSelected: (on) {
+                      controller.projectType.value = on ? _projectTypes[i] : null;
+                      controller.clearResult();
+                    },
+                  ),
+              ],
+            );
+          }),
+          const SizedBox(height: 20),
           TextFormField(
             controller: controller.messageController,
             decoration: InputDecoration(
               labelText: StringsAssetsConstants.yourMessage,
               alignLabelWithHint: true,
             ),
-            minLines: 5,
+            minLines: 4,
             maxLines: 10,
             onChanged: (_) => controller.clearResult(),
             validator: (v) =>
@@ -173,7 +277,7 @@ class _ContactForm extends GetView<ContactController> {
                         ),
                         const SizedBox(width: 10),
                       ],
-                      Text(sending ? StringsAssetsConstants.sending : StringsAssetsConstants.sendMessage),
+                      Text(sending ? StringsAssetsConstants.sending : StringsAssetsConstants.bookCall),
                     ],
                   ),
                 ),

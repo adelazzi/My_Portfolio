@@ -3,9 +3,11 @@ import 'package:get/get.dart';
 import 'package:my_portfolio/app/modules/mainpage/controllers/mainpage_controller.dart';
 import 'package:my_portfolio/app/modules/mainpage/views/about_section.dart';
 import 'package:my_portfolio/app/modules/mainpage/views/contact_section.dart';
+import 'package:my_portfolio/app/modules/mainpage/views/feedback_section.dart';
 import 'package:my_portfolio/app/modules/mainpage/views/hero_section.dart';
 import 'package:my_portfolio/app/modules/mainpage/views/path_section.dart';
 import 'package:my_portfolio/app/modules/mainpage/views/projects_section.dart';
+import 'package:my_portfolio/app/modules/mainpage/views/services_section.dart';
 import 'package:my_portfolio/app/modules/mainpage/views/skills_section.dart';
 import 'package:my_portfolio/app/modules/mainpage/views/top_bar.dart';
 
@@ -47,10 +49,12 @@ class _MainpageViewState extends State<MainpageView> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   anchored(Section.top, const HeroSection()),
+                  anchored(Section.projects, const ProjectsSection()),
+                  anchored(Section.services, const ServicesSection()),
                   anchored(Section.about, const AboutSection()),
                   anchored(Section.path, const PathSection()),
-                  anchored(Section.projects, const ProjectsSection()),
                   anchored(Section.skills, const SkillsSection()),
+                  anchored(Section.feedback, const FeedbackSection()),
                   anchored(Section.contact, const ContactSection()),
                 ],
               ),

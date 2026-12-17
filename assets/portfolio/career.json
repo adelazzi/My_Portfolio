@@ -1,6 +1,35 @@
 {
   "$guide": "Edit this file to update the portfolio. See assets/portfolio/README.md for every field.",
   "photo": null,
+  "highlights": [
+    {
+      "text": {
+        "en": "DHPay live on Google Play",
+        "ar": "DHPay متاح على Google Play",
+        "fr": "DHPay en ligne sur Google Play",
+        "ru": "DHPay в Google Play"
+      },
+      "project": "dhpay"
+    },
+    {
+      "text": {
+        "en": "Data mining book, 2nd edition",
+        "ar": "كتاب تعدين البيانات، الطبعة الثانية",
+        "fr": "Livre de data mining, 2e édition",
+        "ru": "Книга по Data Mining, 2-е издание"
+      },
+      "project": "data-mining-book"
+    },
+    {
+      "text": {
+        "en": "MSc at Innopolis University",
+        "ar": "ماجستير في جامعة إينوبوليس",
+        "fr": "Master à l'Université d'Innopolis",
+        "ru": "Магистратура в Университете Иннополис"
+      },
+      "path": "innopolis-msc"
+    }
+  ],
   "tracks": [
     {
       "id": "community",
@@ -42,39 +71,12 @@
       }
     },
     {
-      "since": "2022",
-      "title": {
-        "en": "Mentor for Flutter students",
-        "ar": "مرشد لطلاب Flutter",
-        "fr": "Mentor d'étudiants Flutter",
-        "ru": "Наставник студентов по Flutter"
-      }
-    },
-    {
-      "since": "2023",
-      "title": {
-        "en": "Django backend developer",
-        "ar": "مطوّر واجهات خلفية Django",
-        "fr": "Développeur backend Django",
-        "ru": "Backend-разработчик на Django"
-      }
-    },
-    {
       "since": "2023",
       "title": {
         "en": "Full-stack engineer",
         "ar": "مهندس Full-stack",
         "fr": "Ingénieur full-stack",
         "ru": "Full-stack инженер"
-      }
-    },
-    {
-      "since": "2026",
-      "title": {
-        "en": "Software engineering student",
-        "ar": "طالب هندسة برمجيات",
-        "fr": "Étudiant en génie logiciel",
-        "ru": "Студент программной инженерии"
       }
     },
     {
@@ -572,7 +574,7 @@
           "Gathered requirements directly with the client and turned them into the product scope",
           "Designed the architecture: Flutter client app (Android and web), Flutter admin app and a Django REST backend",
           "Integrated external supplier services for gift cards, game top-ups and vouchers",
-          "Built order processing, payments and push notifications with Firebase",
+          "Built the wallet, pricing and order flow, with push notifications through Firebase",
           "Deployed and run the production servers, domains and Google Play releases"
         ],
         "ar": [
@@ -580,7 +582,7 @@
           "جمعت المتطلبات مباشرة مع العميل وحوّلتها إلى نطاق المنتج",
           "صممت البنية: تطبيق العملاء بـ Flutter (أندرويد والويب)، تطبيق الإدارة بـ Flutter، وواجهة خلفية Django REST",
           "ربطت خدمات موردين خارجيين لبطاقات الهدايا وشحن الألعاب والقسائم",
-          "بنيت معالجة الطلبات والمدفوعات والإشعارات الفورية عبر Firebase",
+          "بنيت المحفظة والتسعير ومسار الطلبات، مع إشعارات فورية عبر Firebase",
           "نشرت وأدير خوادم الإنتاج والنطاقات وإصدارات Google Play"
         ],
         "fr": [
@@ -588,7 +590,7 @@
           "Recueilli les besoins directement avec le client et défini le périmètre du produit",
           "Conçu l'architecture : application client Flutter (Android et web), application d'administration Flutter et backend Django REST",
           "Intégré des services de fournisseurs externes pour cartes cadeaux, recharges de jeux et bons",
-          "Développé le traitement des commandes, les paiements et les notifications push avec Firebase",
+          "Développé le portefeuille, la tarification et le circuit des commandes, avec notifications push via Firebase",
           "Déployé et exploité les serveurs de production, les domaines et les versions Google Play"
         ],
         "ru": [
@@ -596,7 +598,7 @@
           "Собирал требования напрямую с клиентом и формировал объём продукта",
           "Спроектировал архитектуру: клиентское приложение на Flutter (Android и веб), админ-приложение на Flutter и бэкенд на Django REST",
           "Интегрировал внешние сервисы поставщиков подарочных карт, пополнений игр и ваучеров",
-          "Реализовал обработку заказов, платежи и push-уведомления через Firebase",
+          "Реализовал кошелёк, ценообразование и обработку заказов, с push-уведомлениями через Firebase",
           "Развернул и поддерживаю продакшен-серверы, домены и релизы в Google Play"
         ]
       },
@@ -642,10 +644,10 @@
         "ru": "DHPay - Магазин подарочных карт и пополнений"
       },
       "summary": {
-        "en": "DHPay is a digital store for gift cards, game top-ups and vouchers, delivered instantly. It is live on Google Play and the web.\n\n• Took the product from zero to production as CTO and sole technical lead\n• Gathered requirements directly with the client and turned them into the product scope\n• Designed the architecture: Flutter client app (Android and web), Flutter admin app and a Django REST backend\n• Integrated external supplier services for gift cards, game top-ups and vouchers\n• Built order processing, payments and push notifications with Firebase\n• Deployed and run the production servers, domains and Google Play releases",
-        "ar": "DHPay متجر رقمي لبطاقات الهدايا وشحن الألعاب والقسائم مع تسليم فوري. متاح الآن على Google Play والويب.\n\n• قُدت المنتج من الصفر حتى الإنتاج بصفتي المدير التقني والمسؤول التقني الوحيد\n• جمعت المتطلبات مباشرة مع العميل وحوّلتها إلى نطاق المنتج\n• صممت البنية: تطبيق العملاء بـ Flutter (أندرويد والويب)، تطبيق الإدارة بـ Flutter، وواجهة خلفية Django REST\n• ربطت خدمات موردين خارجيين لبطاقات الهدايا وشحن الألعاب والقسائم\n• بنيت معالجة الطلبات والمدفوعات والإشعارات الفورية عبر Firebase\n• نشرت وأدير خوادم الإنتاج والنطاقات وإصدارات Google Play",
-        "fr": "DHPay est une boutique numérique de cartes cadeaux, recharges de jeux et bons, livrés instantanément. Disponible sur Google Play et le web.\n\n• Mené le produit de zéro à la production en tant que CTO et seul responsable technique\n• Recueilli les besoins directement avec le client et défini le périmètre du produit\n• Conçu l'architecture : application client Flutter (Android et web), application d'administration Flutter et backend Django REST\n• Intégré des services de fournisseurs externes pour cartes cadeaux, recharges de jeux et bons\n• Développé le traitement des commandes, les paiements et les notifications push avec Firebase\n• Déployé et exploité les serveurs de production, les domaines et les versions Google Play",
-        "ru": "DHPay — цифровой магазин подарочных карт, пополнений игр и ваучеров с мгновенной доставкой. Доступен в Google Play и в вебе.\n\n• Довёл продукт с нуля до продакшена в роли CTO и единственного технического лидера\n• Собирал требования напрямую с клиентом и формировал объём продукта\n• Спроектировал архитектуру: клиентское приложение на Flutter (Android и веб), админ-приложение на Flutter и бэкенд на Django REST\n• Интегрировал внешние сервисы поставщиков подарочных карт, пополнений игр и ваучеров\n• Реализовал обработку заказов, платежи и push-уведомления через Firebase\n• Развернул и поддерживаю продакшен-серверы, домены и релизы в Google Play"
+        "en": "DHPay is a digital store for gift cards, game top-ups and vouchers, delivered instantly. It is live on Google Play and the web.\n\n• Took the product from zero to production as CTO and sole technical lead\n• Gathered requirements directly with the client and turned them into the product scope\n• Designed the architecture: Flutter client app (Android and web), Flutter admin app and a Django REST backend\n• Integrated external supplier services for gift cards, game top-ups and vouchers\n• Built the wallet, pricing and order flow, with push notifications through Firebase\n• Deployed and run the production servers, domains and Google Play releases",
+        "ar": "DHPay متجر رقمي لبطاقات الهدايا وشحن الألعاب والقسائم مع تسليم فوري. متاح الآن على Google Play والويب.\n\n• قُدت المنتج من الصفر حتى الإنتاج بصفتي المدير التقني والمسؤول التقني الوحيد\n• جمعت المتطلبات مباشرة مع العميل وحوّلتها إلى نطاق المنتج\n• صممت البنية: تطبيق العملاء بـ Flutter (أندرويد والويب)، تطبيق الإدارة بـ Flutter، وواجهة خلفية Django REST\n• ربطت خدمات موردين خارجيين لبطاقات الهدايا وشحن الألعاب والقسائم\n• بنيت المحفظة والتسعير ومسار الطلبات، مع إشعارات فورية عبر Firebase\n• نشرت وأدير خوادم الإنتاج والنطاقات وإصدارات Google Play",
+        "fr": "DHPay est une boutique numérique de cartes cadeaux, recharges de jeux et bons, livrés instantanément. Disponible sur Google Play et le web.\n\n• Mené le produit de zéro à la production en tant que CTO et seul responsable technique\n• Recueilli les besoins directement avec le client et défini le périmètre du produit\n• Conçu l'architecture : application client Flutter (Android et web), application d'administration Flutter et backend Django REST\n• Intégré des services de fournisseurs externes pour cartes cadeaux, recharges de jeux et bons\n• Développé le portefeuille, la tarification et le circuit des commandes, avec notifications push via Firebase\n• Déployé et exploité les serveurs de production, les domaines et les versions Google Play",
+        "ru": "DHPay — цифровой магазин подарочных карт, пополнений игр и ваучеров с мгновенной доставкой. Доступен в Google Play и в вебе.\n\n• Довёл продукт с нуля до продакшена в роли CTO и единственного технического лидера\n• Собирал требования напрямую с клиентом и формировал объём продукта\n• Спроектировал архитектуру: клиентское приложение на Flutter (Android и веб), админ-приложение на Flutter и бэкенд на Django REST\n• Интегрировал внешние сервисы поставщиков подарочных карт, пополнений игр и ваучеров\n• Реализовал кошелёк, ценообразование и обработку заказов, с push-уведомлениями через Firebase\n• Развернул и поддерживаю продакшен-серверы, домены и релизы в Google Play"
       },
       "links": [
         {
@@ -666,7 +668,13 @@
           },
           "url": "https://play.google.com/store/apps/details?id=cloud.dhpay.app"
         }
-      ]
+      ],
+      "role": {
+        "en": "CTO, built the whole platform",
+        "ar": "المدير التقني، بنيت المنصة كاملة",
+        "fr": "CTO, j'ai construit toute la plateforme",
+        "ru": "CTO, создал всю платформу"
+      }
     },
     {
       "id": "olivia",
@@ -687,6 +695,12 @@
         "ar": "تطبيق تجارة إلكترونية شامل يربط بين التجار والمدراء. يشمل ميزات إدارة المنتجات، معالجة الطلبات، تتبع المالية، إدارة المخزون، والتحليلات في الوقت الفعلي للبائعين. نفذ بوابات دفع آمنة ومصادقة المستخدمين.",
         "fr": "Application mobile e-commerce complète connectant les marketeurs aux administrateurs. Fonctionnalités incluant la gestion des produits, traitement des commandes, suivi financier, gestion des stocks et analyses en temps réel pour les vendeurs. Implémenté des passerelles de paiement sécurisées et authentification utilisateur.",
         "ru": "Полнофункциональное мобильное приложение электронной коммерции, соединяющее маркетологов с администраторами. Функции включают управление продуктами, обработку заказов, финансовое отслеживание, управление запасами и аналитику в реальном времени для продавцов. Реализованы безопасные платежные шлюзы и аутентификация пользователей."
+      },
+      "role": {
+        "en": "Full-stack developer, solo",
+        "ar": "مطور Full-stack، بمفردي",
+        "fr": "Développeur full-stack, seul",
+        "ru": "Full-stack разработчик, один"
       }
     },
     {
@@ -736,7 +750,13 @@
           },
           "url": "https://github.com/adelazzi/data-mining-codes-for-book"
         }
-      ]
+      ],
+      "role": {
+        "en": "Author",
+        "ar": "المؤلف",
+        "fr": "Auteur",
+        "ru": "Автор"
+      }
     },
     {
       "id": "gimdz",
@@ -744,9 +764,7 @@
       "image": "assets/images/projects/gimdz.jpg",
       "tech": [
         "Flutter",
-        "Firebase",
-        "Dart",
-        "Django"
+        "Dart"
       ],
       "title": {
         "en": "GIMDZ - Finance Mobile App",
@@ -776,7 +794,13 @@
           },
           "url": "https://drive.google.com/file/d/1H4QHIpcaoZAgmjChXvdrhltQcwEXGoum/view?usp=drive_link"
         }
-      ]
+      ],
+      "role": {
+        "en": "Flutter developer · graduation project for a startup, economics university",
+        "ar": "مطور Flutter · مشروع تخرج لشركة ناشئة، جامعة اقتصادية",
+        "fr": "Développeur Flutter · projet de fin d'études pour une startup, université d'économie",
+        "ru": "Flutter-разработчик · дипломный проект для стартапа, экономический университет"
+      }
     },
     {
       "id": "econnect",
@@ -784,19 +808,31 @@
       "image": "assets/images/projects/ecconnect.jpg",
       "tech": [
         "Flutter",
-        "Dart"
+        "Firebase"
       ],
       "title": {
-        "en": "Econnect - Internation Compition Mobile App",
-        "ar": "Econnect - تطبيق مسابقة دولية موبايل",
-        "fr": "Econnect - Application Concours International Mobile",
-        "ru": "Econnect - Мобильное приложение международного конкурса"
+        "en": "Econnect - International Competition Mobile App",
+        "ar": "Econnect - تطبيق موبايل لمسابقة دولية",
+        "fr": "Econnect - Application mobile de concours international",
+        "ru": "Econnect - Мобильное приложение для международного конкурса"
       },
       "summary": {
-        "en": "An event organization app that allows users to find volunteers, purchase tickets, and manage event activities. Features include real-time volunteer management, secure ticket sales, analytics dashboard, and participant communication tools. Won first place in an international competition for its innovative approach to event coordination.",
-        "ar": "تطبيق تنظيم فعاليات يسمح للمستخدمين بإيجاد متطوعين، شراء تذاكر، وإدارة أنشطة الفعالية. يشمل ميزات إدارة المتطوعين في الوقت الفعلي، بيع تذاكر آمن، لوحة تحليلات، وأدوات تواصل المشاركين. فاز بالمركز الأول في مسابقة دولية لنهجه المبتكر في تنسيق الفعاليات.",
-        "fr": "Application d'organisation d'événements permettant de trouver des volontaires, acheter des billets et gérer les activités d'événement. Fonctionnalités incluant gestion des volontaires en temps réel, vente de billets sécurisée, tableau d'analyses et outils de communication des participants. A remporté la première place dans un concours international pour son approche innovante de coordination d'événements.",
-        "ru": "Приложение для организации мероприятий, позволяющее находить волонтеров, покупать билеты и управлять деятельностью события. Функции включают управление волонтерами в реальном времени, безопасную продажу билетов, аналитическую панель и инструменты коммуникации участников. Заняло первое место на международном конкурсе за инновационный подход к координации мероприятий."
+        "en": "An event organization app that allows users to find volunteers, purchase tickets, and manage event activities. Features include real-time volunteer management, secure ticket sales, analytics dashboard, and participant communication tools.",
+        "ar": "تطبيق تنظيم فعاليات يسمح للمستخدمين بإيجاد متطوعين، شراء تذاكر، وإدارة أنشطة الفعالية. يشمل ميزات إدارة المتطوعين في الوقت الفعلي، بيع تذاكر آمن، لوحة تحليلات، وأدوات تواصل المشاركين.",
+        "fr": "Application d'organisation d'événements permettant de trouver des volontaires, acheter des billets et gérer les activités d'événement. Fonctionnalités incluant gestion des volontaires en temps réel, vente de billets sécurisée, tableau d'analyses et outils de communication des participants.",
+        "ru": "Приложение для организации мероприятий, позволяющее находить волонтеров, покупать билеты и управлять деятельностью события. Функции включают управление волонтерами в реальном времени, безопасную продажу билетов, аналитическую панель и инструменты коммуникации участников."
+      },
+      "role": {
+        "en": "Flutter developer, OMC Club team",
+        "ar": "مطور Flutter، فريق نادي OMC",
+        "fr": "Développeur Flutter, équipe du club OMC",
+        "ru": "Flutter-разработчик, команда клуба OMC"
+      },
+      "award": {
+        "en": "1st prize (€1,000), Youth Advocacy Award, CLÉF network (AUF), 2024",
+        "ar": "الجائزة الأولى (1000 يورو)، جائزة Youth Advocacy، شبكة CLÉF (AUF)، 2024",
+        "fr": "1er prix (1 000 €), Youth Advocacy Award, réseau CLÉF (AUF), 2024",
+        "ru": "1-е место (1000 €), Youth Advocacy Award, сеть CLÉF (AUF), 2024"
       }
     },
     {
@@ -806,88 +842,398 @@
       "tech": [
         "Flutter",
         "Dart",
-        "Firebase",
-        "Django"
+        "Firebase"
       ],
       "title": {
-        "en": "Faz Apps - Provet School Mobile Apps",
-        "ar": "Faz Apps - تطبيقات مدرسية موبايل",
-        "fr": "Faz Apps - Applications Scolaires Mobile",
-        "ru": "Faz Apps - Школьные мобильные приложения"
+        "en": "Faz Apps - Private School Mobile Apps",
+        "ar": "Faz Apps - تطبيقات موبايل لمدرسة خاصة",
+        "fr": "Faz Apps - Applications mobiles pour une école privée",
+        "ru": "Faz Apps - Мобильные приложения для частной школы"
       },
       "summary": {
-        "en": "Fez Apps: A Unified Flutter & Firebase Ecosystem for Modern Education!\nStreamlining school communication with three interconnected apps for admins, professors, and parents.\n\nFeatures:\nAdmin App: Manage faculty, students, and curricula in real-time.\nProfessor App: Organize classes, monitor performance, and handle assignments.\nParents App: Get live updates, pay fees, and receive instant notifications.\n\nBuilt with Flutter for cross-platform consistency and Firebase for real-time backend functionality. Overcame technical and UX challenges to deliver a seamless experience.",
-        "ar": "Fez Apps: نظام موحد بـ Flutter & Firebase للتعليم الحديث!\nتبسيط التواصل المدرسي بثلاث تطبيقات مترابطة للمدراء والأساتذة والآباء.\n\nالميزات:\nتطبيق المدراء: إدارة الهيئة التدريسية والطلاب والمناهج في الوقت الفعلي.\nتطبيق الأساتذة: تنظيم الحصص، مراقبة الأداء، وإدارة الواجبات.\nتطبيق الآباء: الحصول على تحديثات مباشرة، دفع الرسوم، وتلقي إشعارات فورية.\n\nمبني بـ Flutter لتوافق عبر المنصات و Firebase لوظائف الخلفية في الوقت الفعلي. تغلب على التحديات التقنية و UX لتقديم تجربة سلسة.",
-        "fr": "Fez Apps : Écosystème unifié Flutter & Firebase pour l'éducation moderne !\nSimplification de la communication scolaire avec trois applications interconnectées pour administrateurs, professeurs et parents.\n\nFonctionnalités :\nApp Admin : Gérer corps enseignant, étudiants et programmes en temps réel.\nApp Prof : Organiser classes, suivre performances et gérer devoirs.\nApp Parents : Recevoir mises à jour live, payer frais et notifications instantanées.\n\nConstruit avec Flutter pour cohérence multiplateforme et Firebase pour backend temps réel. Surmonté défis techniques et UX pour une expérience fluide.",
-        "ru": "Fez Apps: Единая экосистема Flutter & Firebase для современного образования!\nУпрощение школьной коммуникации с тремя взаимосвязанными приложениями для администраторов, преподавателей и родителей.\n\nФункции:\nПриложение администратора: Управление преподавателями, студентами и учебными планами в реальном времени.\nПриложение преподавателя: Организация занятий, мониторинг успеваемости и управление заданиями.\nПриложение родителей: Получение живых обновлений, оплата взносов и мгновенные уведомления.\n\nСоздано с Flutter для кроссплатформенной совместимости и Firebase для бэкенд-функций реального времени. Преодолены технические и UX-вызовы для обеспечения плавного опыта."
+        "en": "Faz Apps: A Unified Flutter & Firebase Ecosystem for Modern Education!\nStreamlining school communication with three interconnected apps for admins, professors, and parents.\n\nFeatures:\nAdmin App: Manage faculty, students, and curricula in real-time.\nProfessor App: Organize classes, monitor performance, and handle assignments.\nParents App: Get live updates, pay fees, and receive instant notifications.\n\nBuilt with Flutter for cross-platform consistency and Firebase for real-time backend functionality. Overcame technical and UX challenges to deliver a seamless experience.",
+        "ar": "Faz Apps: نظام موحد بـ Flutter & Firebase للتعليم الحديث!\nتبسيط التواصل المدرسي بثلاث تطبيقات مترابطة للمدراء والأساتذة والآباء.\n\nالميزات:\nتطبيق المدراء: إدارة الهيئة التدريسية والطلاب والمناهج في الوقت الفعلي.\nتطبيق الأساتذة: تنظيم الحصص، مراقبة الأداء، وإدارة الواجبات.\nتطبيق الآباء: الحصول على تحديثات مباشرة، دفع الرسوم، وتلقي إشعارات فورية.\n\nمبني بـ Flutter لتوافق عبر المنصات و Firebase لوظائف الخلفية في الوقت الفعلي. تغلب على التحديات التقنية و UX لتقديم تجربة سلسة.",
+        "fr": "Faz Apps : Écosystème unifié Flutter & Firebase pour l'éducation moderne !\nSimplification de la communication scolaire avec trois applications interconnectées pour administrateurs, professeurs et parents.\n\nFonctionnalités :\nApp Admin : Gérer corps enseignant, étudiants et programmes en temps réel.\nApp Prof : Organiser classes, suivre performances et gérer devoirs.\nApp Parents : Recevoir mises à jour live, payer frais et notifications instantanées.\n\nConstruit avec Flutter pour cohérence multiplateforme et Firebase pour backend temps réel. Surmonté défis techniques et UX pour une expérience fluide.",
+        "ru": "Faz Apps: Единая экосистема Flutter & Firebase для современного образования!\nУпрощение школьной коммуникации с тремя взаимосвязанными приложениями для администраторов, преподавателей и родителей.\n\nФункции:\nПриложение администратора: Управление преподавателями, студентами и учебными планами в реальном времени.\nПриложение преподавателя: Организация занятий, мониторинг успеваемости и управление заданиями.\nПриложение родителей: Получение живых обновлений, оплата взносов и мгновенные уведомления.\n\nСоздано с Flutter для кроссплатформенной совместимости и Firebase для бэкенд-функций реального времени. Преодолены технические и UX-вызовы для обеспечения плавного опыта."
+      },
+      "role": {
+        "en": "Solo developer, 3 apps",
+        "ar": "مطور وحيد، 3 تطبيقات",
+        "fr": "Développeur unique, 3 applications",
+        "ru": "Единственный разработчик, 3 приложения"
       }
+    }
+  ],
+  "services": [
+    {
+      "title": {
+        "en": "Apps and websites",
+        "ar": "التطبيقات والمواقع",
+        "fr": "Applications et sites web",
+        "ru": "Приложения и сайты"
+      },
+      "text": {
+        "en": "Android, iPhone and web apps from one codebase, plus landing pages and company sites.",
+        "ar": "تطبيقات أندرويد وآيفون والويب من شيفرة واحدة، إضافة إلى صفحات الهبوط ومواقع الشركات.",
+        "fr": "Applications Android, iPhone et web à partir d'un seul code, ainsi que des landing pages et des sites d'entreprise.",
+        "ru": "Приложения для Android, iPhone и веба из одной кодовой базы, а также лендинги и сайты компаний."
+      },
+      "proof": [
+        "dhpay",
+        "faz-apps"
+      ]
+    },
+    {
+      "title": {
+        "en": "Backends and admin panels",
+        "ar": "الواجهات الخلفية ولوحات الإدارة",
+        "fr": "Backends et panneaux d'administration",
+        "ru": "Бэкенды и админ-панели"
+      },
+      "text": {
+        "en": "The servers, databases and dashboards behind your app: orders, wallets, notifications.",
+        "ar": "الخوادم وقواعد البيانات ولوحات التحكم خلف تطبيقك: الطلبات والمحافظ والإشعارات.",
+        "fr": "Les serveurs, bases de données et tableaux de bord derrière votre application : commandes, portefeuilles, notifications.",
+        "ru": "Серверы, базы данных и панели управления для вашего приложения: заказы, кошельки, уведомления."
+      },
+      "proof": [
+        "dhpay"
+      ]
+    },
+    {
+      "title": {
+        "en": "From idea to launch",
+        "ar": "من الفكرة إلى الإطلاق",
+        "fr": "De l'idée au lancement",
+        "ru": "От идеи до запуска"
+      },
+      "text": {
+        "en": "I turn your idea into a clear plan, build it, publish it on the Play Store and keep it running.",
+        "ar": "أحوّل فكرتك إلى خطة واضحة، أبنيها، أنشرها على Play Store وأحافظ على عملها.",
+        "fr": "Je transforme votre idée en plan clair, je la construis, la publie sur le Play Store et la maintiens en marche.",
+        "ru": "Превращаю вашу идею в понятный план, разрабатываю, публикую в Play Store и поддерживаю работу."
+      },
+      "proof": [
+        "dhpay"
+      ]
     }
   ],
   "skills": [
     {
-      "name": "HTML/CSS",
-      "area": "Frontend",
-      "level": "familiar"
-    },
-    {
-      "name": "Dart",
-      "area": "Frontend",
-      "level": "daily"
-    },
-    {
+      "area": {
+        "en": "Mobile and web",
+        "ar": "الموبايل والويب",
+        "fr": "Mobile et web",
+        "ru": "Мобильная и веб-разработка"
+      },
       "name": "Flutter",
-      "area": "Frontend",
       "level": "daily"
     },
     {
-      "name": "Flutter GetX",
-      "area": "Frontend",
+      "area": {
+        "en": "Mobile and web",
+        "ar": "الموبايل والويب",
+        "fr": "Mobile et web",
+        "ru": "Мобильная и веб-разработка"
+      },
+      "name": "Dart",
       "level": "daily"
     },
     {
+      "area": {
+        "en": "Mobile and web",
+        "ar": "الموبايل والويب",
+        "fr": "Mobile et web",
+        "ru": "Мобильная и веб-разработка"
+      },
+      "name": "GetX",
+      "level": "daily"
+    },
+    {
+      "area": {
+        "en": "Mobile and web",
+        "ar": "الموبايل والويب",
+        "fr": "Mobile et web",
+        "ru": "Мобильная и веб-разработка"
+      },
+      "name": {
+        "en": "Google Play publishing",
+        "ar": "النشر على Google Play",
+        "fr": "Publication sur Google Play",
+        "ru": "Публикация в Google Play"
+      },
+      "level": "daily"
+    },
+    {
+      "area": {
+        "en": "Mobile and web",
+        "ar": "الموبايل والويب",
+        "fr": "Mobile et web",
+        "ru": "Мобильная и веб-разработка"
+      },
+      "name": "HTML/CSS",
+      "level": "familiar"
+    },
+    {
+      "area": {
+        "en": "Backend",
+        "ar": "الواجهة الخلفية",
+        "fr": "Backend",
+        "ru": "Бэкенд"
+      },
       "name": "Python",
-      "area": "Backend",
       "level": "daily"
     },
     {
+      "area": {
+        "en": "Backend",
+        "ar": "الواجهة الخلفية",
+        "fr": "Backend",
+        "ru": "Бэкенд"
+      },
       "name": "Django",
-      "area": "Backend",
       "level": "daily"
     },
     {
-      "name": "MongoDB",
-      "area": "Database",
+      "area": {
+        "en": "Backend",
+        "ar": "الواجهة الخلفية",
+        "fr": "Backend",
+        "ru": "Бэкенд"
+      },
+      "name": "REST APIs",
       "level": "daily"
     },
     {
-      "name": "MySQL",
-      "area": "Database",
+      "area": {
+        "en": "Backend",
+        "ar": "الواجهة الخلفية",
+        "fr": "Backend",
+        "ru": "Бэкенд"
+      },
+      "name": {
+        "en": "Wallet, pricing and order systems",
+        "ar": "أنظمة المحفظة والتسعير والطلبات",
+        "fr": "Systèmes de portefeuille, tarifs et commandes",
+        "ru": "Системы кошелька, цен и заказов"
+      },
       "level": "daily"
     },
     {
+      "area": {
+        "en": "Data",
+        "ar": "البيانات",
+        "fr": "Données",
+        "ru": "Данные"
+      },
       "name": "Firebase",
-      "area": "Database",
       "level": "daily"
     },
     {
+      "area": {
+        "en": "Data",
+        "ar": "البيانات",
+        "fr": "Données",
+        "ru": "Данные"
+      },
+      "name": "PostgreSQL",
+      "level": "daily"
+    },
+    {
+      "area": {
+        "en": "Data",
+        "ar": "البيانات",
+        "fr": "Données",
+        "ru": "Данные"
+      },
+      "name": "MySQL",
+      "level": "daily"
+    },
+    {
+      "area": {
+        "en": "Data",
+        "ar": "البيانات",
+        "fr": "Données",
+        "ru": "Данные"
+      },
+      "name": "MongoDB",
+      "level": "daily"
+    },
+    {
+      "area": {
+        "en": "Tools and cloud",
+        "ar": "الأدوات والسحابة",
+        "fr": "Outils et cloud",
+        "ru": "Инструменты и облако"
+      },
+      "name": "Git/GitHub",
+      "level": "daily"
+    },
+    {
+      "area": {
+        "en": "Tools and cloud",
+        "ar": "الأدوات والسحابة",
+        "fr": "Outils et cloud",
+        "ru": "Инструменты и облако"
+      },
+      "name": {
+        "en": "Linux servers",
+        "ar": "خوادم Linux",
+        "fr": "Serveurs Linux",
+        "ru": "Linux-серверы"
+      },
+      "level": "daily"
+    },
+    {
+      "area": {
+        "en": "Tools and cloud",
+        "ar": "الأدوات والسحابة",
+        "fr": "Outils et cloud",
+        "ru": "Инструменты и облако"
+      },
       "name": "Docker",
-      "area": "DevOps",
       "level": "familiar"
     },
     {
-      "name": "GitHub",
-      "area": "DevOps",
-      "level": "familiar"
-    },
-    {
+      "area": {
+        "en": "Tools and cloud",
+        "ar": "الأدوات والسحابة",
+        "fr": "Outils et cloud",
+        "ru": "Инструменты и облако"
+      },
       "name": "Azure",
-      "area": "DevOps",
       "level": "familiar"
     },
     {
+      "area": {
+        "en": "Tools and cloud",
+        "ar": "الأدوات والسحابة",
+        "fr": "Outils et cloud",
+        "ru": "Инструменты и облако"
+      },
       "name": "Hadoop",
-      "area": "DevOps",
+      "level": "familiar"
+    },
+    {
+      "area": {
+        "en": "Product and leadership",
+        "ar": "المنتج والقيادة",
+        "fr": "Produit et leadership",
+        "ru": "Продукт и лидерство"
+      },
+      "name": {
+        "en": "Requirements engineering",
+        "ar": "هندسة المتطلبات",
+        "fr": "Ingénierie des exigences",
+        "ru": "Инженерия требований"
+      },
+      "level": "daily"
+    },
+    {
+      "area": {
+        "en": "Product and leadership",
+        "ar": "المنتج والقيادة",
+        "fr": "Produit et leadership",
+        "ru": "Продукт и лидерство"
+      },
+      "name": {
+        "en": "Talking with clients",
+        "ar": "التواصل مع العملاء",
+        "fr": "Échanges avec les clients",
+        "ru": "Общение с клиентами"
+      },
+      "level": "daily"
+    },
+    {
+      "area": {
+        "en": "Product and leadership",
+        "ar": "المنتج والقيادة",
+        "fr": "Produit et leadership",
+        "ru": "Продукт и лидерство"
+      },
+      "name": {
+        "en": "Team leadership",
+        "ar": "قيادة الفريق",
+        "fr": "Direction d'équipe",
+        "ru": "Руководство командой"
+      },
+      "level": "daily"
+    },
+    {
+      "area": {
+        "en": "Product and leadership",
+        "ar": "المنتج والقيادة",
+        "fr": "Produit et leadership",
+        "ru": "Продукт и лидерство"
+      },
+      "name": {
+        "en": "Mentoring",
+        "ar": "الإرشاد",
+        "fr": "Mentorat",
+        "ru": "Наставничество"
+      },
+      "level": "daily"
+    },
+    {
+      "area": {
+        "en": "Languages",
+        "ar": "اللغات",
+        "fr": "Langues",
+        "ru": "Языки"
+      },
+      "name": {
+        "en": "Arabic",
+        "ar": "العربية",
+        "fr": "Arabe",
+        "ru": "Арабский"
+      },
+      "level": "daily"
+    },
+    {
+      "area": {
+        "en": "Languages",
+        "ar": "اللغات",
+        "fr": "Langues",
+        "ru": "Языки"
+      },
+      "name": {
+        "en": "English",
+        "ar": "الإنجليزية",
+        "fr": "Anglais",
+        "ru": "Английский"
+      },
+      "level": "daily"
+    },
+    {
+      "area": {
+        "en": "Languages",
+        "ar": "اللغات",
+        "fr": "Langues",
+        "ru": "Языки"
+      },
+      "name": {
+        "en": "French (basic)",
+        "ar": "الفرنسية (أساسي)",
+        "fr": "Français (notions)",
+        "ru": "Французский (базовый)"
+      },
+      "level": "familiar"
+    },
+    {
+      "area": {
+        "en": "Languages",
+        "ar": "اللغات",
+        "fr": "Langues",
+        "ru": "Языки"
+      },
+      "name": {
+        "en": "Russian (basic)",
+        "ar": "الروسية (أساسي)",
+        "fr": "Russe (notions)",
+        "ru": "Русский (базовый)"
+      },
       "level": "familiar"
     }
-  ]
+  ],
+  "testimonials": []
 }

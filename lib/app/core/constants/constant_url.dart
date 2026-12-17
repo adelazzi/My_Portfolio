@@ -8,4 +8,6 @@ class UrlsConstants {
       'https://drive.google.com/file/d/14pkf0fwW859omfSdrwRNFAj_q6HHu-Dt/view?usp=sharing';
         static const String email = "azziadel3939@gmail.com";
   static const String phone = "+7 996 0795448";
+  static const String telegram = "https://t.me/adel_azzi";
+  static const String whatsapp = "https://wa.me/79960795448";
 }

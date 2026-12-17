@@ -16,6 +16,9 @@ class ContactController extends GetxController {
 
   final Rx<SendStatus> status = SendStatus.idle.obs;
 
+  /// What the client needs ("Mobile app", "Website", "Backend"); optional.
+  final RxnString projectType = RxnString();
+
   bool get isSending => status.value == SendStatus.sending;
 
   Future<void> submitForm() async {
@@ -33,6 +36,7 @@ class ContactController extends GetxController {
             body: jsonEncode({
               'name': nameController.text.trim(),
               'email': emailController.text.trim(),
+              if (projectType.value != null) 'project_type': projectType.value,
               'message': messageController.text.trim(),
             }),
           )
@@ -47,6 +51,7 @@ class ContactController extends GetxController {
       nameController.clear();
       emailController.clear();
       messageController.clear();
+      projectType.value = null;
     }
   }
 
