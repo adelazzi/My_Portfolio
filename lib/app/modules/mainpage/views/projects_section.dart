@@ -344,6 +344,14 @@ class _IndexRowState extends State<_IndexRow> {
                             Text.rich(
                               TextSpan(children: [
                                 TextSpan(text: pr.title.of(widget.lang)),
+                                if (pr.live)
+                                  const WidgetSpan(
+                                    alignment: PlaceholderAlignment.middle,
+                                    child: Padding(
+                                      padding: EdgeInsetsDirectional.only(start: 10),
+                                      child: _LiveBadge(),
+                                    ),
+                                  ),
                                 if (pr.award != null)
                                   WidgetSpan(
                                     alignment: PlaceholderAlignment.middle,
@@ -459,6 +467,10 @@ class _ProjectBodyState extends State<_ProjectBody> {
           const SizedBox(height: 6),
           Text(pr.title.of(widget.lang), style: AppType.h3(context)),
         ],
+        if (pr.live) ...[
+          const SizedBox(height: 10),
+          const _LiveBadge(long: true),
+        ],
         if (pr.award != null) ...[
           const SizedBox(height: 10),
           Row(
@@ -508,4 +520,43 @@ class _ProjectBodyState extends State<_ProjectBody> {
     );
   }
 
+}
+
+/// Green "Live" mark for products that are in production.
+class _LiveBadge extends StatelessWidget {
+  const _LiveBadge({this.long = false});
+
+  /// "Live in production" instead of just "Live".
+  final bool long;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: p.forest.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(3),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 7,
+            height: 7,
+            decoration: BoxDecoration(color: p.forest, shape: BoxShape.circle),
+          ),
+          const SizedBox(width: 6),
+          Text(
+            long ? StringsAssetsConstants.liveLong : StringsAssetsConstants.live,
+            style: AppType.caption(context).copyWith(
+              color: p.forest,
+              fontWeight: FontWeight.w600,
+              height: 1.2,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

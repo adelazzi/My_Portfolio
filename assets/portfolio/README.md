@@ -106,7 +106,9 @@ in the order listed:
 | `summary` | yes | Description. Long ones get a "Read more" toggle |
 | `image` | no | `"assets/images/projects/name.jpg"`, about 1600 px wide |
 | `tech` | no | `["Flutter", "Firebase"]` |
-| `award` | no | Prize or recognition, shown in gold |
+| `award` | no | Prize, recognition or milestone (like "2nd edition"), shown in gold |
+| `status` | no | `"live"` for a product that is in production. Shows a green "Live" badge |
+| `featured` | no | `true` pins the project to the top of the list and opens it first |
 | `links` | no | Same shape as in `path` |
 
 New images go in `assets/images/projects/`. Keep them under about 300 KB.

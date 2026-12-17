@@ -136,6 +136,8 @@ class Project {
     this.tech = const [],
     this.award,
     this.links = const [],
+    this.live = false,
+    this.featured = false,
   });
 
   final String id;
@@ -146,6 +148,12 @@ class Project {
   final List<String> tech;
   final LocalizedText? award;
   final List<CareerLink> links;
+
+  /// `"status": "live"`: the product is in production and shows a Live badge.
+  final bool live;
+
+  /// `"featured": true`: listed first and opened by default.
+  final bool featured;
 }
 
 enum SkillLevel { daily, familiar }
@@ -311,6 +319,9 @@ class CareerData {
         warnings.add('project "${id ?? '?'}" skipped: needs "id", "date", "title" and "summary"');
         continue;
       }
+      if (p['status'] != null && p['status'] != 'live') {
+        warnings.add('project "$id": "status" can only be "live"');
+      }
       projects.add(Project(
         id: id,
         date: date,
@@ -322,9 +333,14 @@ class CareerData {
             .toList(),
         award: LocalizedText.tryParse(p['award']),
         links: linksOf(p['links'], 'project "$id"'),
+        live: p['status'] == 'live',
+        featured: p['featured'] == true,
       ));
     }
-    projects.sort((a, b) => b.date.compareTo(a.date));
+    // Featured first, then newest first.
+    projects.sort((a, b) => a.featured != b.featured
+        ? (a.featured ? -1 : 1)
+        : b.date.compareTo(a.date));
 
     final skills = <Skill>[];
     for (final s in listOf('skills')) {

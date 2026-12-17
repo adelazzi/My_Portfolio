@@ -76,6 +76,15 @@
         "fr": "Étudiant en génie logiciel",
         "ru": "Студент программной инженерии"
       }
+    },
+    {
+      "since": "2026",
+      "title": {
+        "en": "CTO at DHPay",
+        "ar": "المدير التقني في DHPay",
+        "fr": "CTO chez DHPay",
+        "ru": "CTO в DHPay"
+      }
     }
   ],
   "path": [
@@ -531,9 +540,134 @@
           "Разработал календарь планирования мероприятий, синхронизирующий обязанности между несколькими командами организаторов"
         ]
       }
+    },
+    {
+      "id": "dhpay-cto",
+      "track": "work",
+      "start": "2026-06",
+      "end": null,
+      "label": "DHPay",
+      "logo": "assets/images/projects/dhpay.jpg",
+      "title": {
+        "en": "CTO",
+        "ar": "المدير التقني (CTO)",
+        "fr": "CTO",
+        "ru": "Технический директор (CTO)"
+      },
+      "place": {
+        "en": "DHPay",
+        "ar": "DHPay",
+        "fr": "DHPay",
+        "ru": "DHPay"
+      },
+      "details": {
+        "en": "Head of technology at DHPay. Built the whole platform from scratch, from requirements with the client to a live app on Google Play.",
+        "ar": "رئيس قسم التقنية في DHPay. بنيت المنصة كاملة من الصفر، من المتطلبات مع العميل حتى تطبيق يعمل على Google Play.",
+        "fr": "Responsable de la technologie chez DHPay. J'ai construit toute la plateforme de zéro, des besoins du client jusqu'à l'application en ligne sur Google Play.",
+        "ru": "Руководитель технологий в DHPay. Создал всю платформу с нуля: от требований клиента до работающего приложения в Google Play."
+      },
+      "highlights": {
+        "en": [
+          "Took the product from zero to production as CTO and sole technical lead",
+          "Gathered requirements directly with the client and turned them into the product scope",
+          "Designed the architecture: Flutter client app (Android and web), Flutter admin app and a Django REST backend",
+          "Integrated external supplier services for gift cards, game top-ups and vouchers",
+          "Built order processing, payments and push notifications with Firebase",
+          "Deployed and run the production servers, domains and Google Play releases"
+        ],
+        "ar": [
+          "قُدت المنتج من الصفر حتى الإنتاج بصفتي المدير التقني والمسؤول التقني الوحيد",
+          "جمعت المتطلبات مباشرة مع العميل وحوّلتها إلى نطاق المنتج",
+          "صممت البنية: تطبيق العملاء بـ Flutter (أندرويد والويب)، تطبيق الإدارة بـ Flutter، وواجهة خلفية Django REST",
+          "ربطت خدمات موردين خارجيين لبطاقات الهدايا وشحن الألعاب والقسائم",
+          "بنيت معالجة الطلبات والمدفوعات والإشعارات الفورية عبر Firebase",
+          "نشرت وأدير خوادم الإنتاج والنطاقات وإصدارات Google Play"
+        ],
+        "fr": [
+          "Mené le produit de zéro à la production en tant que CTO et seul responsable technique",
+          "Recueilli les besoins directement avec le client et défini le périmètre du produit",
+          "Conçu l'architecture : application client Flutter (Android et web), application d'administration Flutter et backend Django REST",
+          "Intégré des services de fournisseurs externes pour cartes cadeaux, recharges de jeux et bons",
+          "Développé le traitement des commandes, les paiements et les notifications push avec Firebase",
+          "Déployé et exploité les serveurs de production, les domaines et les versions Google Play"
+        ],
+        "ru": [
+          "Довёл продукт с нуля до продакшена в роли CTO и единственного технического лидера",
+          "Собирал требования напрямую с клиентом и формировал объём продукта",
+          "Спроектировал архитектуру: клиентское приложение на Flutter (Android и веб), админ-приложение на Flutter и бэкенд на Django REST",
+          "Интегрировал внешние сервисы поставщиков подарочных карт, пополнений игр и ваучеров",
+          "Реализовал обработку заказов, платежи и push-уведомления через Firebase",
+          "Развернул и поддерживаю продакшен-серверы, домены и релизы в Google Play"
+        ]
+      },
+      "links": [
+        {
+          "label": {
+            "en": "Visit website",
+            "ar": "زيارة الموقع",
+            "fr": "Visiter le site",
+            "ru": "Открыть сайт"
+          },
+          "url": "https://dhpay.store"
+        },
+        {
+          "label": {
+            "en": "Get it on Google Play",
+            "ar": "حمّله من Google Play",
+            "fr": "Disponible sur Google Play",
+            "ru": "Скачать в Google Play"
+          },
+          "url": "https://play.google.com/store/apps/details?id=cloud.dhpay.app"
+        }
+      ]
     }
   ],
   "projects": [
+    {
+      "id": "dhpay",
+      "date": "2026-12",
+      "featured": true,
+      "status": "live",
+      "image": "assets/images/projects/dhpay.jpg",
+      "tech": [
+        "Flutter",
+        "Dart",
+        "Django",
+        "Firebase"
+      ],
+      "title": {
+        "en": "DHPay - Digital Gift Card & Top-up Store",
+        "ar": "DHPay - متجر رقمي لبطاقات الهدايا والشحن",
+        "fr": "DHPay - Boutique de cartes cadeaux et recharges",
+        "ru": "DHPay - Магазин подарочных карт и пополнений"
+      },
+      "summary": {
+        "en": "DHPay is a digital store for gift cards, game top-ups and vouchers, delivered instantly. It is live on Google Play and the web.\n\n• Took the product from zero to production as CTO and sole technical lead\n• Gathered requirements directly with the client and turned them into the product scope\n• Designed the architecture: Flutter client app (Android and web), Flutter admin app and a Django REST backend\n• Integrated external supplier services for gift cards, game top-ups and vouchers\n• Built order processing, payments and push notifications with Firebase\n• Deployed and run the production servers, domains and Google Play releases",
+        "ar": "DHPay متجر رقمي لبطاقات الهدايا وشحن الألعاب والقسائم مع تسليم فوري. متاح الآن على Google Play والويب.\n\n• قُدت المنتج من الصفر حتى الإنتاج بصفتي المدير التقني والمسؤول التقني الوحيد\n• جمعت المتطلبات مباشرة مع العميل وحوّلتها إلى نطاق المنتج\n• صممت البنية: تطبيق العملاء بـ Flutter (أندرويد والويب)، تطبيق الإدارة بـ Flutter، وواجهة خلفية Django REST\n• ربطت خدمات موردين خارجيين لبطاقات الهدايا وشحن الألعاب والقسائم\n• بنيت معالجة الطلبات والمدفوعات والإشعارات الفورية عبر Firebase\n• نشرت وأدير خوادم الإنتاج والنطاقات وإصدارات Google Play",
+        "fr": "DHPay est une boutique numérique de cartes cadeaux, recharges de jeux et bons, livrés instantanément. Disponible sur Google Play et le web.\n\n• Mené le produit de zéro à la production en tant que CTO et seul responsable technique\n• Recueilli les besoins directement avec le client et défini le périmètre du produit\n• Conçu l'architecture : application client Flutter (Android et web), application d'administration Flutter et backend Django REST\n• Intégré des services de fournisseurs externes pour cartes cadeaux, recharges de jeux et bons\n• Développé le traitement des commandes, les paiements et les notifications push avec Firebase\n• Déployé et exploité les serveurs de production, les domaines et les versions Google Play",
+        "ru": "DHPay — цифровой магазин подарочных карт, пополнений игр и ваучеров с мгновенной доставкой. Доступен в Google Play и в вебе.\n\n• Довёл продукт с нуля до продакшена в роли CTO и единственного технического лидера\n• Собирал требования напрямую с клиентом и формировал объём продукта\n• Спроектировал архитектуру: клиентское приложение на Flutter (Android и веб), админ-приложение на Flutter и бэкенд на Django REST\n• Интегрировал внешние сервисы поставщиков подарочных карт, пополнений игр и ваучеров\n• Реализовал обработку заказов, платежи и push-уведомления через Firebase\n• Развернул и поддерживаю продакшен-серверы, домены и релизы в Google Play"
+      },
+      "links": [
+        {
+          "label": {
+            "en": "Visit website",
+            "ar": "زيارة الموقع",
+            "fr": "Visiter le site",
+            "ru": "Открыть сайт"
+          },
+          "url": "https://dhpay.store"
+        },
+        {
+          "label": {
+            "en": "Get it on Google Play",
+            "ar": "حمّله من Google Play",
+            "fr": "Disponible sur Google Play",
+            "ru": "Скачать в Google Play"
+          },
+          "url": "https://play.google.com/store/apps/details?id=cloud.dhpay.app"
+        }
+      ]
+    },
     {
       "id": "olivia",
       "date": "2024-02",
@@ -557,24 +691,52 @@
     },
     {
       "id": "data-mining-book",
-      "date": "2025-03",
-      "image": "assets/images/projects/MyDataMiningBook.jpg",
+      "date": "2026-12",
+      "image": "assets/images/projects/data_mining_book_2nd.jpg",
       "tech": [
         "Writing",
-        "Data Mining"
+        "Data Mining",
+        "MPI",
+        "LaTeX"
       ],
       "title": {
-        "en": "First Step In Data Mining - Educational Book",
-        "ar": "الخطوة الأولى في تعدين البيانات - كتاب تعليمي",
-        "fr": "Premiers Pas en Data Mining - Livre Éducatif",
-        "ru": "Первый шаг в Data Mining - Учебная книга"
+        "en": "First Step in Data Mining - Book, 2nd Edition",
+        "ar": "الخطوة الأولى في تعدين البيانات - كتاب، الطبعة الثانية",
+        "fr": "Premiers Pas en Data Mining - Livre, 2e édition",
+        "ru": "Первый шаг в Data Mining - книга, 2-е издание"
       },
       "summary": {
-        "en": "Proudly presenting my first academic book: \"First Step in Data Mining\" — a concise, 108-page guide designed to make data mining accessible and practical for college students and beginners.\n\nHighlights:\nCore concepts: distance measures, classification, clustering\nMPI parallel computing for big data challenges\nStructured chapters with exercises (TD) and hands-on labs (TP)\n\nA resource crafted by a student, for students, to simplify the journey into data science.",
-        "ar": "أقدم بفخر كتابي الأكاديمي الأول: \"الخطوة الأولى في تعدين البيانات\" — دليل موجز مكون من 108 صفحات مصمم لجعل تعدين البيانات متاحاً وعملياً لطلبة الجامعات والمبتدئين.\n\nالنقاط البارزة:\nالمفاهيم الأساسية: مقاييس المسافة، التصنيف، التجميع\nالحوسبة المتوازية MPI لتحديات البيانات الكبيرة\nفصول منظمة مع تمارين (TD) ومعامل عملية (TP)\n\nمورد صُنع من طالب للطلاب لتبسيط الرحلة إلى علوم البيانات.",
-        "fr": "Présenté avec fierté mon premier livre académique : \"Premiers Pas en Data Mining\" — un guide concis de 108 pages conçu pour rendre le data mining accessible et pratique pour les étudiants universitaires et débutants.\n\nPoints forts :\nConcepts fondamentaux : mesures de distance, classification, clustering\nCalcul parallèle MPI pour les défis des big data\nChapitres structurés avec exercices (TD) et labs pratiques (TP)\n\nUne ressource créée par un étudiant, pour les étudiants, simplifiant le voyage vers la data science.",
-        "ru": "С гордостью представляю свою первую академическую книгу: \"Первый шаг в Data Mining\" — краткое 108-страничное руководство, разработанное для доступного и практического изучения data mining студентами колледжей и начинающими.\n\nОсновные моменты:\nОсновные концепции: меры расстояния, классификация, кластеризация\nПараллельные вычисления MPI для задач больших данных\nСтруктурированные главы с упражнениями (TD) и практическими занятиями (TP)\n\nРесурс, созданный студентом для студентов, упрощающий путь в data science."
-      }
+        "en": "The second edition of my book \"First Step in Data Mining\", rewritten and published on Leanpub. It takes college students and beginners from the basics to parallel computing in 16 chapters and 4 parts.\n\n• Foundations: data preprocessing, distance and similarity measures\n• Supervised learning: KNN, Naive Bayes, decision trees, SVM, neural networks, performance measures\n• Unsupervised learning: K-Means, K-Medoids, hierarchical clustering, DBSCAN\n• High-performance computing: parallel computing and MPI\n• Free 25-page sample and companion code on GitHub\n\nThe first edition (2025) was a 108-page guide written as a student, for students.",
+        "ar": "الطبعة الثانية من كتابي \"الخطوة الأولى في تعدين البيانات\"، أعدت كتابته ونشرته على Leanpub. يأخذ طلاب الجامعة والمبتدئين من الأساسيات حتى الحوسبة المتوازية في 16 فصلًا و4 أجزاء.\n\n• الأسس: معالجة البيانات المسبقة ومقاييس المسافة والتشابه\n• التعلم الموجّه: KNN وNaive Bayes وأشجار القرار وSVM والشبكات العصبية ومقاييس الأداء\n• التعلم غير الموجّه: K-Means وK-Medoids والتجميع الهرمي وDBSCAN\n• الحوسبة عالية الأداء: الحوسبة المتوازية وMPI\n• عينة مجانية من 25 صفحة وأكواد مرافقة على GitHub\n\nكانت الطبعة الأولى (2025) دليلًا من 108 صفحات كتبه طالب لزملائه الطلاب.",
+        "fr": "La deuxième édition de mon livre « Premiers Pas en Data Mining », réécrite et publiée sur Leanpub. Elle mène les étudiants et débutants des bases jusqu'au calcul parallèle en 16 chapitres et 4 parties.\n\n• Fondamentaux : prétraitement des données, mesures de distance et de similarité\n• Apprentissage supervisé : KNN, Naive Bayes, arbres de décision, SVM, réseaux de neurones, mesures de performance\n• Apprentissage non supervisé : K-Means, K-Medoids, clustering hiérarchique, DBSCAN\n• Calcul haute performance : calcul parallèle et MPI\n• Extrait gratuit de 25 pages et code d'accompagnement sur GitHub\n\nLa première édition (2025) était un guide de 108 pages écrit par un étudiant, pour les étudiants.",
+        "ru": "Второе издание моей книги «Первый шаг в Data Mining», переписанное и опубликованное на Leanpub. Книга ведёт студентов и новичков от основ до параллельных вычислений: 16 глав в 4 частях.\n\n• Основы: предобработка данных, меры расстояния и сходства\n• Обучение с учителем: KNN, наивный Байес, деревья решений, SVM, нейронные сети, метрики качества\n• Обучение без учителя: K-Means, K-Medoids, иерархическая кластеризация, DBSCAN\n• Высокопроизводительные вычисления: параллельные вычисления и MPI\n• Бесплатный фрагмент на 25 страниц и код к книге на GitHub\n\nПервое издание (2025) — руководство на 108 страниц, написанное студентом для студентов."
+      },
+      "award": {
+        "en": "2nd edition, December 2026",
+        "ar": "الطبعة الثانية، ديسمبر 2026",
+        "fr": "2e édition, décembre 2026",
+        "ru": "2-е издание, декабрь 2026"
+      },
+      "links": [
+        {
+          "label": {
+            "en": "Get the book",
+            "ar": "احصل على الكتاب",
+            "fr": "Obtenir le livre",
+            "ru": "Получить книгу"
+          },
+          "url": "https://leanpub.com/first_step_in_data_mining"
+        },
+        {
+          "label": {
+            "en": "Code examples",
+            "ar": "أمثلة الأكواد",
+            "fr": "Exemples de code",
+            "ru": "Примеры кода"
+          },
+          "url": "https://github.com/adelazzi/data-mining-codes-for-book"
+        }
+      ]
     },
     {
       "id": "gimdz",
