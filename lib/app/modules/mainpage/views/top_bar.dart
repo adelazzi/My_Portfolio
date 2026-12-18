@@ -39,8 +39,20 @@ class TopBar extends GetView<MainpageController> {
               TextButton(
                 onPressed: () => controller.scrollTo(Section.top),
                 style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 4)),
-                child: Text(StringsAssetsConstants.fullName,
-                    style: AppType.label(context).copyWith(fontWeight: FontWeight.w600)),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // Brand mark: the A drawn as a commit graph (assets/brand/logo.svg).
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(6),
+                      child: Image.asset('assets/brand/logo.png',
+                          width: 28, height: 28, cacheWidth: 84, semanticLabel: ''),
+                    ),
+                    const SizedBox(width: 10),
+                    Text(StringsAssetsConstants.fullName,
+                        style: AppType.label(context).copyWith(fontWeight: FontWeight.w600)),
+                  ],
+                ),
               ),
               const Spacer(),
               if (!compact) ...[

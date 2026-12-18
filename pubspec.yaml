@@ -26,11 +26,11 @@ flutter_icons:
   ios: true
   web:
     generate: true
-    image_path: "assets/logo.jpg"
-    background_color: "#8B4513"
-    theme_color: "#8B4513"
+    image_path: "assets/brand/logo.png"
+    background_color: "#02522F"
+    theme_color: "#02522F"
   remove_alpha_ios: true
-  image_path: "assets/logo.jpg"
+  image_path: "assets/brand/logo.png"
 
 flutter:
   uses-material-design: true
@@ -38,6 +38,7 @@ flutter:
   assets:
     - assets/
     - assets/images/
+    - assets/brand/
     - assets/images/projects/
     - assets/portfolio/
     - assets/translations/
