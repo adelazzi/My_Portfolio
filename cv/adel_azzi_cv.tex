@@ -1,0 +1,149 @@
+% Adel Azzi - CV
+% Build:  cd cv && latexmk adel_azzi_cv.tex
+%         (latexmkrc then copies the PDF to web/Adel_Azzi_CV.pdf for the site)
+%
+% One page, single column and plain text (no tables or icons for layout),
+% so applicant tracking systems can read it. Same font (IBM Plex) and
+% green as the portfolio.
+
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[sfdefault]{plex-sans}
+\usepackage[a4paper,top=11mm,bottom=10mm,left=14mm,right=14mm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{forest}{HTML}{02522F}
+\definecolor{ink}{HTML}{14201A}
+\definecolor{muted}{HTML}{55665B}
+
+\hypersetup{
+  pdftitle={Adel Azzi - CV},
+  pdfauthor={Adel Azzi},
+  pdfsubject={Software engineer and CTO},
+  pdfkeywords={Flutter, Dart, Django, Python, Firebase, PostgreSQL, CTO, mobile, backend}
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\color{ink}
+
+% Section headings: small caps line in brand green, thin rule below.
+\titleformat{\section}
+  {\color{forest}\bfseries\large}{}{0pt}{}[\vspace{-6pt}{\color{forest!35}\rule{\linewidth}{0.6pt}}]
+\titlespacing*{\section}{0pt}{7pt}{4pt}
+
+\setlist[itemize]{leftmargin=12pt,itemsep=0.6pt,topsep=1.5pt,parsep=0pt,label={\color{forest}\textbullet}}
+
+% \line{Title}{Organisation, place}{Dates}: one-line entry for education.
+\newcommand{\oneline}[3]{\textbf{#1}\sep{\color{forest}#2}\hfill{\color{muted}#3}\par}
+
+% \entry{Title}{Dates}{Organisation}{Place}
+\newcommand{\entry}[4]{%
+  \textbf{#1}\hfill{\color{muted}#2}\\
+  {\color{forest}#3}\ifx&#4&\else{\color{muted}\,·\,#4}\fi\par}
+
+\newcommand{\sep}{\enspace{\color{muted}·}\enspace}
+
+\begin{document}
+
+% ---------------------------------------------------------------- Header
+{\fontsize{26}{28}\selectfont\bfseries Adel Azzi}\par
+\vspace{3pt}
+{\large\color{forest} Software engineer and CTO\sep Flutter, Django, Firebase}\par
+\vspace{5pt}
+{\small
+Innopolis, Russia\sep
+\href{tel:+79960795448}{+7 996 079 5448}\sep
+\href{mailto:azziadel3939@gmail.com}{azziadel3939@gmail.com}\sep
+\href{https://t.me/adel_azzi}{Telegram @adel\_azzi}\\[1pt]
+\href{https://adelazzi.github.io/My_Portfolio/}{adelazzi.github.io/My\_Portfolio}\sep
+\href{https://www.linkedin.com/in/adel-azzi-99649933b/}{linkedin.com/in/adel-azzi-99649933b}\sep
+\href{https://github.com/adelazzi}{github.com/adelazzi}\par}
+
+% ---------------------------------------------------------------- Summary
+\section{Profile}
+Software engineer who takes products from the first client call to production. CTO of
+\textbf{DHPay}, a gift-card and top-up store I built from scratch, live on Google Play.
+Five years of Flutter, 8+ apps shipped for clients, author of a data mining book, MSc student
+at Innopolis University. Open to engineering roles and freelance projects.
+
+% ---------------------------------------------------------------- Experience
+\section{Experience}
+
+\entry{CTO and sole technical lead}{Jun 2026 -- present}{DHPay}{\href{https://dhpay.store}{dhpay.store}, remote}
+\begin{itemize}
+  \item Took the product from zero to a public launch in December 2026: live on
+        \href{https://play.google.com/store/apps/details?id=cloud.dhpay.app}{Google Play} and the web.
+  \item Gathered requirements with the client and turned them into the product scope.
+  \item Designed the architecture: Flutter client app (Android and web), Flutter admin app and a Django REST backend on PostgreSQL.
+  \item Built the wallet, pricing and order flow; integrated suppliers for gift cards, game top-ups and vouchers.
+  \item Run production: servers, domains, Firebase push notifications and Google Play releases.
+\end{itemize}
+\vspace{3pt}
+
+\entry{Freelance mobile and full-stack developer}{2023 -- present}{Self-employed}{remote}
+\begin{itemize}
+  \item Shipped 8+ production apps for clients, from requirements to store release.
+  \item \textbf{Faz Apps:} three connected Flutter + Firebase apps (admin, teachers, parents) for a private school, built solo.
+  \item \textbf{Olivia:} e-commerce app for sellers with orders, commissions and a seller wallet; Flutter + Firebase, built solo.
+  \item \textbf{GIMDZ:} personal finance app (Flutter) for a fintech startup; 3rd place at a national fintech fair.
+\end{itemize}
+\vspace{3pt}
+
+\entry{Flutter developer}{Jun 2024 -- Aug 2025}{Hoska Dev}{remote}
+\begin{itemize}
+  \item Built client apps in Flutter and GetX with UX/UI designers; wrote Python data pipelines (Pandas, scikit-learn).
+\end{itemize}
+\vspace{3pt}
+
+\entry{Full-stack developer (bachelor's final project)}{Oct 2023 -- Apr 2024}{Matrix Software Solutions}{Algiers, Algeria}
+\begin{itemize}
+  \item Built a delivery tracking app (Flutter, Django REST, geolocation) with an optimised Dijkstra route finder.
+\end{itemize}
+
+% ---------------------------------------------------------------- Education
+\section{Education}
+
+\oneline{MSc in Software Engineering}{Innopolis University, Russia}{Sep 2026 -- present}
+\oneline{Preparatory year, Russian language}{Orel State Agrarian University, Russia}{2025 -- 2026}
+\oneline{Master 1 in High Performance Computing}{USTHB, Algiers}{2024 -- 2025}
+{\small\color{muted}\hspace{12pt}Ranked 3rd in class. Parallel computing, clustering, Hadoop, Spark, RISC-V.}\par
+\oneline{Licence (bachelor's) in Computer Science}{USTHB, Algiers}{2020 -- 2024}
+
+% ---------------------------------------------------------------- Publications and awards
+\section{Publication and awards}
+\begin{itemize}
+  \item \textbf{Author}, \emph{First Step in Data Mining}, 2nd edition, Leanpub, December 2026
+        (1st edition 2025). 16 chapters, from preprocessing to parallel computing with MPI.
+        \href{https://leanpub.com/first_step_in_data_mining}{leanpub.com/first\_step\_in\_data\_mining}
+  \item \textbf{1st prize (€1,000)}, Youth Advocacy Award, CLÉF network (AUF), 2024, for the Econnect
+        event app (Flutter + Firebase), with the OMC Club team.
+  \item \textbf{3rd place}, National Innovation Fair in Fintech and AI, 2025, GIMDZ finance app.
+\end{itemize}
+
+% ---------------------------------------------------------------- Skills
+\section{Skills}
+\begin{itemize}
+  \item \textbf{Mobile and web:} Flutter, Dart, GetX, Google Play publishing, HTML/CSS
+  \item \textbf{Backend and data:} Python, Django, REST APIs, PostgreSQL, Firebase, MySQL, MongoDB, Java
+  \item \textbf{Tools and cloud:} Git/GitHub, Linux servers, Docker, Azure, Hadoop, Spark
+  \item \textbf{Product:} requirements engineering, client communication, team leadership, mentoring
+  \item \textbf{Languages:} Arabic (native), English (fluent), French (basic), Russian (basic)
+\end{itemize}
+
+% ---------------------------------------------------------------- Leadership
+\section{Leadership and volunteering}
+\begin{itemize}
+  \item \textbf{Team leader and mentor}, OMC Club (2022 -- present): Flutter workshops for 20+ students, hackathon mentor.
+  \item \textbf{Logistics}, GDG Algiers (2024 -- present) and Arab Games, Algeria (2023)\sep
+        \textbf{Class delegate}, USTHB (2022 -- 2024)
+\end{itemize}
+
+\end{document}

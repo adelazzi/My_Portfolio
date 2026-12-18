@@ -1,0 +1,4 @@
+# After every successful build, copy the PDF into the website so the
+# "Download CV" button serves the latest version.
+$pdf_mode = 1;
+$success_cmd = 'cp adel_azzi_cv.pdf ../web/Adel_Azzi_CV.pdf';
