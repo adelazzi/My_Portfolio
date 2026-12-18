@@ -165,18 +165,27 @@ class LanguageSwitcher extends StatelessWidget {
                         minimumSize: const Size(40, 40),
                         padding: const EdgeInsets.symmetric(horizontal: 6),
                       ),
-                      child: Text(
-                        TranslationUtil.codes[lang]!,
-                        style: AppType.caption(context).copyWith(
-                          fontWeight: TranslationUtil.isCurrentLanguage(lang)
-                              ? FontWeight.w600
-                              : FontWeight.w400,
-                          color: TranslationUtil.isCurrentLanguage(lang) ? p.ink : p.muted,
-                          decoration: TranslationUtil.isCurrentLanguage(lang)
-                              ? TextDecoration.underline
-                              : null,
-                          decorationColor: p.forest,
-                          decorationThickness: 2,
+                      // Same spaced green line as the menu items.
+                      child: Container(
+                        padding: const EdgeInsets.only(bottom: 4),
+                        decoration: BoxDecoration(
+                          border: Border(
+                            bottom: BorderSide(
+                              color: TranslationUtil.isCurrentLanguage(lang)
+                                  ? p.forest
+                                  : Colors.transparent,
+                              width: 2,
+                            ),
+                          ),
+                        ),
+                        child: Text(
+                          TranslationUtil.codes[lang]!,
+                          style: AppType.caption(context).copyWith(
+                            fontWeight: TranslationUtil.isCurrentLanguage(lang)
+                                ? FontWeight.w600
+                                : FontWeight.w400,
+                            color: TranslationUtil.isCurrentLanguage(lang) ? p.ink : p.muted,
+                          ),
                         ),
                       ),
                     ),

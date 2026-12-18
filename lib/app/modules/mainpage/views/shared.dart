@@ -81,13 +81,19 @@ class _InlineLinkState extends State<InlineLink> {
               borderRadius: BorderRadius.circular(2),
             ),
             padding: const EdgeInsets.symmetric(vertical: 2),
-            child: Text(
-              widget.label,
-              style: base.copyWith(
-                decoration: TextDecoration.underline,
-                decorationColor: _hover ? p.forest : p.mist,
-                decorationThickness: _hover ? 2.5 : 1.5,
+            // The line sits a few pixels under the text, like the top menu, so it
+            // never cuts through letters such as g, p, y or @.
+            child: Container(
+              padding: const EdgeInsets.only(bottom: 4),
+              decoration: BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(
+                    color: _hover ? p.forest : p.line.withValues(alpha: 0.6),
+                    width: _hover ? 2 : 1,
+                  ),
+                ),
               ),
+              child: Text(widget.label, style: base),
             ),
           ),
         ),
