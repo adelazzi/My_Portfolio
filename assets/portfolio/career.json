@@ -203,7 +203,8 @@
         "ar": "السنة الأولى من الماجستير في هندسة البرمجيات.",
         "fr": "Première année de master en génie logiciel.",
         "ru": "Первый курс магистратуры по программной инженерии."
-      }
+      },
+      "logo": "assets/images/innopolis_logo.png"
     },
     {
       "id": "matrix",

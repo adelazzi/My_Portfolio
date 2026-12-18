@@ -1062,16 +1062,11 @@ class _EntryDetails extends StatelessWidget {
               if (entry.logo != null) ...[
                 ClipRRect(
                   borderRadius: BorderRadius.circular(4),
+                  // The logo fills the whole square, with no frame around it.
                   child: SizedBox(
                     width: 48,
                     height: 48,
-                    child: ColoredBox(
-                      color: Colors.white,
-                      child: Padding(
-                        padding: const EdgeInsets.all(4),
-                        child: AssetPicture(entry.logo, fit: BoxFit.contain, cacheWidth: 160),
-                      ),
-                    ),
+                    child: AssetPicture(entry.logo, fit: BoxFit.cover, cacheWidth: 160),
                   ),
                 ),
                 const SizedBox(width: 16),
