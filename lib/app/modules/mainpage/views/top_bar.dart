@@ -205,7 +205,7 @@ class _CvButton extends StatelessWidget {
           foregroundColor: p.ink,
           minimumSize: const Size(0, 36),
           padding: const EdgeInsets.symmetric(horizontal: 12),
-          side: BorderSide(color: p.mist, width: 1.5),
+          side: BorderSide(color: p.line, width: 1.5),
           textStyle: AppType.label(context).copyWith(fontSize: 14),
         ),
       ),

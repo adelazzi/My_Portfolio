@@ -104,7 +104,7 @@ class _AreaColumn extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: s.level == SkillLevel.daily ? p.surface : Colors.transparent,
                     borderRadius: BorderRadius.circular(3),
-                    border: Border.all(color: p.mist),
+                    border: Border.all(color: p.line),
                   ),
                   child: Text(
                     s.name.of(lang),

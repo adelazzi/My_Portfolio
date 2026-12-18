@@ -11,6 +11,7 @@ class Palette extends ThemeExtension<Palette> {
     required this.inkSoft,
     required this.muted,
     required this.mist,
+    required this.line,
     required this.forest,
     required this.onForest,
     required this.brass,
@@ -21,7 +22,7 @@ class Palette extends ThemeExtension<Palette> {
   /// Page background.
   final Color paper;
 
-  /// Slightly raised areas: detail panel, inputs.
+  /// Raised areas that must stand out: cards, detail panel, inputs.
   final Color surface;
 
   /// Main text.
@@ -33,8 +34,12 @@ class Palette extends ThemeExtension<Palette> {
   /// Captions, dates, hints.
   final Color muted;
 
-  /// Hairlines and inactive tracks.
+  /// Hairlines and inactive tracks (decoration only).
   final Color mist;
+
+  /// Edges of things you can click or type in: fields, outline buttons,
+  /// tags. Strong enough to see (at least 3:1 on [paper]).
+  final Color line;
 
   /// Brand green: primary buttons, finished milestones, branch lines.
   final Color forest;
@@ -49,11 +54,12 @@ class Palette extends ThemeExtension<Palette> {
 
   static const light = Palette(
     paper: Color(0xFFF3F5F1),
-    surface: Color(0xFFE6EBE4),
+    surface: Color(0xFFFFFFFF),
     ink: Color(0xFF14201A),
     inkSoft: Color(0xFF2E3D34),
     muted: Color(0xFF55665B),
     mist: Color(0xFFC9D3CB),
+    line: Color(0xFF768A7D),
     forest: Color(0xFF02522F),
     onForest: Color(0xFFF3F5F1),
     brass: Color(0xFFC9962B),
@@ -68,6 +74,7 @@ class Palette extends ThemeExtension<Palette> {
     inkSoft: Color(0xFFC3CEC6),
     muted: Color(0xFF94A59A),
     mist: Color(0xFF2B3B31),
+    line: Color(0xFF667A6D),
     forest: Color(0xFF63BD8E),
     onForest: Color(0xFF0F1A14),
     brass: Color(0xFFD9A93E),
@@ -92,6 +99,7 @@ class Palette extends ThemeExtension<Palette> {
       inkSoft: l(inkSoft, other.inkSoft),
       muted: l(muted, other.muted),
       mist: l(mist, other.mist),
+      line: l(line, other.line),
       forest: l(forest, other.forest),
       onForest: l(onForest, other.onForest),
       brass: l(brass, other.brass),
@@ -151,7 +159,6 @@ class AppType {
   static TextStyle body(BuildContext context) => _base(context).copyWith(
         fontSize: 16,
         height: 1.65,
-        color: Palette.of(context).inkSoft,
       );
 
   static TextStyle label(BuildContext context) => _base(context).copyWith(
@@ -161,7 +168,7 @@ class AppType {
       );
 
   static TextStyle caption(BuildContext context) => _base(context).copyWith(
-        fontSize: 13,
+        fontSize: 14,
         height: 1.4,
         color: Palette.of(context).muted,
       );
@@ -240,7 +247,7 @@ class AppTheme {
           side: WidgetStateProperty.resolveWith((s) =>
               s.contains(WidgetState.focused)
                   ? focusRing
-                  : BorderSide(color: p.ink.withValues(alpha: 0.6))),
+                  : BorderSide(color: p.line, width: 1.5)),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
@@ -260,9 +267,9 @@ class AppTheme {
         floatingLabelStyle: TextStyle(color: p.forest),
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
         border: OutlineInputBorder(
-            borderRadius: radius, borderSide: BorderSide(color: p.mist)),
+            borderRadius: radius, borderSide: BorderSide(color: p.line)),
         enabledBorder: OutlineInputBorder(
-            borderRadius: radius, borderSide: BorderSide(color: p.mist)),
+            borderRadius: radius, borderSide: BorderSide(color: p.line)),
         focusedBorder: OutlineInputBorder(
             borderRadius: radius, borderSide: BorderSide(color: p.forest, width: 2)),
         errorBorder: OutlineInputBorder(

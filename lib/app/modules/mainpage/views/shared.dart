@@ -148,7 +148,7 @@ class ExternalLinkButton extends StatelessWidget {
           side: WidgetStateProperty.resolveWith((s) {
             if (s.contains(WidgetState.focused)) return BorderSide(color: p.brass, width: 2);
             if (s.contains(WidgetState.hovered)) return BorderSide(color: p.forest, width: 1.5);
-            return BorderSide(color: p.mist, width: 1.5);
+            return BorderSide(color: p.line, width: 1.5);
           }),
           backgroundColor: WidgetStateProperty.resolveWith(
               (s) => s.contains(WidgetState.hovered) ? p.surface : Colors.transparent),

@@ -231,7 +231,7 @@ class _ContactForm extends GetView<ContactController> {
                     showCheckmark: false,
                     selectedColor: p.forest,
                     backgroundColor: Colors.transparent,
-                    side: BorderSide(color: controller.projectType.value == _projectTypes[i] ? p.forest : p.mist),
+                    side: BorderSide(color: controller.projectType.value == _projectTypes[i] ? p.forest : p.line),
                     labelStyle: AppType.label(context).copyWith(
                       fontSize: 14,
                       color: controller.projectType.value == _projectTypes[i] ? p.onForest : p.ink,
