@@ -5,8 +5,10 @@ import 'package:my_portfolio/app/data/career_data.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 Future<void> openUrl(String url) async {
-  final uri = Uri.tryParse(url);
-  if (uri == null) return;
+  final parsed = Uri.tryParse(url);
+  if (parsed == null) return;
+  // Relative links (e.g. "evidence/x.pdf") are files served by the site itself.
+  final uri = parsed.hasScheme ? parsed : Uri.base.resolveUri(parsed);
   await launchUrl(uri, mode: LaunchMode.externalApplication);
 }
 

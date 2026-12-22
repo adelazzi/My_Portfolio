@@ -22,6 +22,15 @@
     },
     {
       "text": {
+        "en": "1st prize, international student congress",
+        "ar": "الجائزة الأولى في مؤتمر طلابي دولي",
+        "fr": "1er prix, congrès étudiant international",
+        "ru": "1-е место на международном студенческом конгрессе"
+      },
+      "project": "econnect"
+    },
+    {
+      "text": {
         "en": "MSc at Innopolis University",
         "ar": "ماجستير في جامعة إينوبوليس",
         "fr": "Master à l'Université d'Innopolis",
@@ -177,7 +186,18 @@
         "ar": "سنة تحضيرية للطلاب الدوليين في أوريول، مخصصة لتعلم اللغة الروسية العامة والأكاديمية قبل الدراسة في الماجستير بروسيا.",
         "fr": "Une année préparatoire pour étudiants internationaux à Orel, consacrée à l'apprentissage du russe général et académique avant un master en Russie.",
         "ru": "Подготовительный год для иностранных студентов в Орле: изучение общего и академического русского языка перед магистратурой в России."
-      }
+      },
+      "links": [
+        {
+          "label": {
+            "en": "View certificate",
+            "ar": "عرض الشهادة",
+            "fr": "Voir le certificat",
+            "ru": "Открыть сертификат"
+          },
+          "url": "evidence/orel_russian_language_certificate.pdf"
+        }
+      ]
     },
     {
       "id": "innopolis-msc",
@@ -209,15 +229,15 @@
     {
       "id": "matrix",
       "track": "work",
-      "start": "2023-10",
-      "end": "2024-04",
+      "start": "2024-02",
+      "end": "2024-06",
       "label": "Matrix",
       "logo": "assets/images/matrix.png",
       "title": {
-        "en": "Full Stack Developer",
-        "ar": "مطور Full Stack",
-        "fr": "Développeur Full Stack",
-        "ru": "Full Stack Разработчик"
+        "en": "Full-stack developer (internship)",
+        "ar": "مطور Full Stack (تربص)",
+        "fr": "Développeur full-stack (stage)",
+        "ru": "Full-stack разработчик (стажировка)"
       },
       "place": {
         "en": "Matrix software Solutions",
@@ -260,26 +280,37 @@
           "Оптимизировал алгоритмы поиска пути для навигации в реальном времени с уменьшением вычислительной нагрузки",
           "Интегрировал Django ORM с пространственными базами данных для поддержки геолокационных функций"
         ]
-      }
+      },
+      "links": [
+        {
+          "label": {
+            "en": "Internship agreement",
+            "ar": "اتفاقية التربص",
+            "fr": "Convention de stage",
+            "ru": "Договор о стажировке"
+          },
+          "url": "evidence/matrix_internship_agreement.pdf"
+        }
+      ]
     },
     {
       "id": "hiske-dev",
       "track": "work",
-      "start": "2024-06",
-      "end": "2025-08",
-      "label": "Hiske Dev",
+      "start": "2023-11",
+      "end": "2025-05",
+      "label": "Hoska Dev",
       "logo": "assets/images/hoskadev.png",
       "title": {
-        "en": "Flutter developer",
-        "ar": "مطور Flutter",
-        "fr": "Développeur Flutter",
-        "ru": "Разработчик Flutter"
+        "en": "Flutter developer (internship)",
+        "ar": "مطور Flutter (تربص)",
+        "fr": "Développeur Flutter (stage)",
+        "ru": "Flutter-разработчик (стажировка)"
       },
       "place": {
-        "en": "Hiske Dev",
-        "ar": "Hiske Dev",
-        "fr": "Hiske Dev",
-        "ru": "Hiske Dev"
+        "en": "Hoska Dev",
+        "ar": "Hoska Dev",
+        "fr": "Hoska Dev",
+        "ru": "Hoska Dev"
       },
       "details": {
         "en": "Developed mobile applications for business clients with focus on enterprise solutions and integration with existing systems.",
@@ -371,7 +402,27 @@
           "Координировал несколько хакатонов и выступал наставником команд",
           "Занял первое место на международном конкурсе с командой клуба"
         ]
-      }
+      },
+      "links": [
+        {
+          "label": {
+            "en": "Incubathon certificate",
+            "ar": "شهادة Incubathon",
+            "fr": "Certificat Incubathon",
+            "ru": "Сертификат Incubathon"
+          },
+          "url": "evidence/omc_incubathon_certificate.jpg"
+        },
+        {
+          "label": {
+            "en": "See the announcement",
+            "ar": "عرض الإعلان",
+            "fr": "Voir l'annonce",
+            "ru": "Открыть объявление"
+          },
+          "url": "https://www.linkedin.com/posts/auf-openmindsclub-usthb-ugcPost-7127358865041440768-Hc7m/"
+        }
+      ]
     },
     {
       "id": "class-delegate",
@@ -500,19 +551,19 @@
       "id": "gdg-algeria",
       "track": "community",
       "start": "2024-01",
-      "end": null,
+      "end": "2025-07",
       "label": "GDG",
       "logo": "assets/images/gdgalgeria.png",
       "title": {
-        "en": "Logistics Member",
-        "ar": "عضو لوجستيات",
-        "fr": "Membre Logistique",
-        "ru": "Член логистической команды"
+        "en": "Organizer, logistics team lead",
+        "ar": "منظّم، قائد فريق اللوجستيات",
+        "fr": "Organisateur, responsable logistique",
+        "ru": "Организатор, руководитель логистики"
       },
       "place": {
-        "en": "GDG Algeria",
-        "ar": "GDG الجزائر",
-        "fr": "GDG Algérie",
+        "en": "GDG Algiers",
+        "ar": "GDG الجزائر العاصمة",
+        "fr": "GDG Alger",
         "ru": "GDG Алжир"
       },
       "details": {
@@ -542,7 +593,27 @@
           "Реализовал рабочие процессы управления задачами, улучшив координацию команды на 40%",
           "Разработал календарь планирования мероприятий, синхронизирующий обязанности между несколькими командами организаторов"
         ]
-      }
+      },
+      "links": [
+        {
+          "label": {
+            "en": "Organizer certificate",
+            "ar": "شهادة منظّم",
+            "fr": "Certificat d'organisateur",
+            "ru": "Сертификат организатора"
+          },
+          "url": "evidence/gdg_algiers_organizer_2024_25.jpg"
+        },
+        {
+          "label": {
+            "en": "Google I/O Extended certificate",
+            "ar": "شهادة Google I/O Extended",
+            "fr": "Certificat Google I/O Extended",
+            "ru": "Сертификат Google I/O Extended"
+          },
+          "url": "evidence/google_io_extended_algiers_2025.jpg"
+        }
+      ]
     },
     {
       "id": "dhpay-cto",
@@ -830,11 +901,22 @@
         "ru": "Flutter-разработчик, команда клуба OMC"
       },
       "award": {
-        "en": "1st prize (€1,000), Youth Advocacy Award, CLÉF network (AUF), 2024",
-        "ar": "الجائزة الأولى (1000 يورو)، جائزة Youth Advocacy، شبكة CLÉF (AUF)، 2024",
-        "fr": "1er prix (1 000 €), Youth Advocacy Award, réseau CLÉF (AUF), 2024",
-        "ru": "1-е место (1000 €), Youth Advocacy Award, сеть CLÉF (AUF), 2024"
-      }
+        "en": "1st prize (€1,000), 2nd Francophone Student Youth Congress, Canada (CLÉF / AUF), 2023",
+        "ar": "الجائزة الأولى (1000 يورو)، المؤتمر الثاني للشباب الطلابي الفرانكفوني، كندا (CLÉF / AUF)، 2023",
+        "fr": "1er prix (1 000 €), 2e Congrès de la jeunesse étudiante francophone, Canada (CLÉF / AUF), 2023",
+        "ru": "1-е место (1000 €), 2-й Конгресс франкоязычной студенческой молодёжи, Канада (CLÉF / AUF), 2023"
+      },
+      "links": [
+        {
+          "label": {
+            "en": "See the announcement",
+            "ar": "عرض الإعلان",
+            "fr": "Voir l'annonce",
+            "ru": "Открыть объявление"
+          },
+          "url": "https://www.linkedin.com/posts/auf-openmindsclub-usthb-ugcPost-7127358865041440768-Hc7m/"
+        }
+      ]
     },
     {
       "id": "faz-apps",
@@ -1228,10 +1310,10 @@
         "ru": "Языки"
       },
       "name": {
-        "en": "Russian (basic)",
-        "ar": "الروسية (أساسي)",
-        "fr": "Russe (notions)",
-        "ru": "Русский (базовый)"
+        "en": "Russian (intermediate)",
+        "ar": "الروسية (متوسط)",
+        "fr": "Russe (intermédiaire)",
+        "ru": "Русский (средний уровень)"
       },
       "level": "familiar"
     }
