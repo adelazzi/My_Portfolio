@@ -11,7 +11,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[sfdefault]{plex-sans}
-\usepackage[a4paper,top=11mm,bottom=10mm,left=14mm,right=14mm]{geometry}
+\usepackage[a4paper,top=8mm,bottom=7mm,left=14mm,right=14mm]{geometry}
 \usepackage[dvipsnames]{xcolor}
 \usepackage{titlesec}
 \usepackage{enumitem}
@@ -37,9 +37,9 @@
 % Section headings: small caps line in brand green, thin rule below.
 \titleformat{\section}
   {\color{forest}\bfseries\large}{}{0pt}{}[\vspace{-6pt}{\color{forest!35}\rule{\linewidth}{0.6pt}}]
-\titlespacing*{\section}{0pt}{7pt}{4pt}
+\titlespacing*{\section}{0pt}{4pt}{2.5pt}
 
-\setlist[itemize]{leftmargin=12pt,itemsep=0.6pt,topsep=1.5pt,parsep=0pt,label={\color{forest}\textbullet}}
+\setlist[itemize]{leftmargin=12pt,itemsep=0.3pt,topsep=1pt,parsep=0pt,label={\color{forest}\textbullet}}
 
 % \line{Title}{Organisation, place}{Dates}: one-line entry for education.
 \newcommand{\oneline}[3]{\textbf{#1}\sep{\color{forest}#2}\hfill{\color{muted}#3}\par}
@@ -55,7 +55,7 @@
 
 % ---------------------------------------------------------------- Header
 {\fontsize{26}{28}\selectfont\bfseries Adel Azzi}\par
-\vspace{3pt}
+\vspace{1.5pt}
 {\large\color{forest} Software engineer and CTO\sep Flutter, Django, Firebase}\par
 \vspace{5pt}
 {\small
@@ -79,33 +79,40 @@ at Innopolis University. Open to engineering roles and freelance projects.
 
 \entry{CTO and sole technical lead}{Jun 2026 -- present}{DHPay}{\href{https://dhpay.store}{dhpay.store}, remote}
 \begin{itemize}
-  \item Took the product from zero to a public launch in December 2026: live on
+  \item Took the product from client requirements to a public launch in December 2026: live on
         \href{https://play.google.com/store/apps/details?id=cloud.dhpay.app}{Google Play} and the web.
-  \item Gathered requirements with the client and turned them into the product scope.
-  \item Designed the architecture: Flutter client app (Android and web), Flutter admin app and a Django REST backend on PostgreSQL.
+  \item Designed the architecture: Flutter client and admin apps, Django REST backend on PostgreSQL.
   \item Built the wallet, pricing and order flow; integrated suppliers for gift cards, game top-ups and vouchers.
   \item Run production: servers, domains, Firebase push notifications and Google Play releases.
 \end{itemize}
-\vspace{3pt}
+\vspace{1.5pt}
 
-\entry{Freelance mobile and full-stack developer}{2023 -- present}{Self-employed}{remote}
+\entry{Freelance mobile and full-stack developer}{2023 -- present}{Self-employed}{remote, client apps from requirements to hand-over}
 \begin{itemize}
-  \item Built apps for clients from requirements to hand-over; the clients run them in-house.
   \item \textbf{Faz Apps:} three connected Flutter + Firebase apps (admin, teachers, parents) for a private school, built solo.
   \item \textbf{Olivia:} e-commerce app for sellers with orders, commissions and a seller wallet; Flutter + Firebase, built solo.
   \item \textbf{GIMDZ:} personal finance app (Flutter) for a fintech startup; 3rd place at a national fintech fair.
 \end{itemize}
-\vspace{3pt}
+\vspace{1.5pt}
 
 \entry{Flutter developer (internship)}{Nov 2023 -- May 2025}{Hoska Dev}{remote}
 \begin{itemize}
   \item Shipped production client apps in Flutter and GetX (under NDA); wrote Python data pipelines (Pandas, scikit-learn).
 \end{itemize}
-\vspace{3pt}
+\vspace{1.5pt}
 
 \entry{Full-stack developer (bachelor's final project)}{Feb 2024 -- Jun 2024}{Matrix Software Solutions}{Algiers, Algeria}
 \begin{itemize}
   \item Built a delivery tracking app (Flutter, Django REST, geolocation) with an optimised Dijkstra route finder.
+\end{itemize}
+
+% ---------------------------------------------------------------- Team project
+\section{Team project}
+
+\entry{Debug GYM, full-stack developer and release owner}{Oct 2026 -- Dec 2026}{Innopolis University, team of 4}{\href{https://github.com/team-ok-ITPD/team-OK-itpd}{code on GitHub}, \href{https://team-ok-itpd.github.io/team-OK-itpd/}{documentation website}}
+\begin{itemize}
+  \item Course platform where students fix real bugs in browser VS Code and the server checks each fix with hidden tests.
+  \item Built the student side in Django and browser VS Code on Docker; co-developed our VS Code extension.
 \end{itemize}
 
 % ---------------------------------------------------------------- Education
@@ -131,7 +138,7 @@ at Innopolis University. Open to engineering roles and freelance projects.
 % ---------------------------------------------------------------- Skills
 \section{Skills}
 \begin{itemize}
-  \item \textbf{Mobile and web:} Flutter, Dart, GetX, Google Play publishing, HTML/CSS
+  \item \textbf{Mobile and web:} Flutter, Dart, GetX, Google Play publishing, HTML/CSS, JavaScript
   \item \textbf{Backend and data:} Python, Django, REST APIs, PostgreSQL, Firebase, MySQL, MongoDB, Java
   \item \textbf{Tools and cloud:} Git/GitHub, Linux servers, Docker, Azure, Hadoop, Spark
   \item \textbf{Product:} requirements engineering, client communication, team leadership, mentoring

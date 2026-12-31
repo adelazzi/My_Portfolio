@@ -749,6 +749,55 @@
       }
     },
     {
+      "id": "debug-gym",
+      "date": "2026-12",
+      "image": "assets/images/projects/debug_gym.jpg",
+      "tech": [
+        "Django",
+        "Python",
+        "Docker",
+        "JavaScript"
+      ],
+      "title": {
+        "en": "Debug GYM - Debugging Practice Platform",
+        "ar": "Debug GYM - منصة للتدرّب على تصحيح الأخطاء",
+        "fr": "Debug GYM - Plateforme d'entraînement au débogage",
+        "ru": "Debug GYM - Платформа для практики отладки"
+      },
+      "summary": {
+        "en": "Most courses teach you to write code. Debug GYM trains you to fix it: professors assign programs with real bugs, students repair them in VS Code in the browser, and the server checks every fix with hidden tests. Four of us built it in ten weeks at Innopolis University.\n\n• Built the student side: dashboard, assignments, practice bugs and results\n• Put VS Code in the browser, with a separate Docker container for each session\n• Co-developed our VS Code extension, which adds the Test and Submit buttons\n• Wrote most of the shared data model, and added grading\n• Managed the v1.0.0 release and the handoff\n\nMy teammates led the professor and admin sides and the locked-down Docker checker. We worked through pull requests, automated checks and weekly reports.",
+        "ar": "معظم المقررات تعلّمك كتابة الكود، أما Debug GYM فيدرّبك على إصلاحه: يكلّف الأساتذة الطلاب ببرامج فيها أخطاء حقيقية، فيصلحونها في VS Code داخل المتصفح، ويتحقق الخادم من كل إصلاح باختبارات مخفية. بنيناه نحن الأربعة في عشرة أسابيع بجامعة إنوبوليس.\n\n• بنيت جانب الطالب: لوحة التحكم والواجبات والتمارين والنتائج\n• أتحت VS Code في المتصفح، مع حاوية Docker مستقلة لكل جلسة\n• شاركت في تطوير إضافة VS Code التي تضيف زري الاختبار والإرسال\n• كتبت معظم نموذج البيانات المشترك، وأضفت التقييم بالدرجات\n• أدرت إصدار v1.0.0 وتسليم المشروع\n\nقاد زملائي جانبي الأستاذ والمدير ونظام التحقق المعزول في Docker. عملنا عبر طلبات الدمج والفحوصات الآلية والتقارير الأسبوعية.",
+        "fr": "La plupart des cours apprennent à écrire du code. Debug GYM entraîne à le réparer : les professeurs donnent des programmes avec de vrais bugs, les étudiants les corrigent dans VS Code depuis le navigateur, et le serveur vérifie chaque correction avec des tests cachés. Nous l'avons construit à quatre en dix semaines à l'Université d'Innopolis.\n\n• Développé la partie étudiant : tableau de bord, devoirs, exercices et résultats\n• Intégré VS Code dans le navigateur, avec un conteneur Docker par session\n• Codéveloppé notre extension VS Code, qui ajoute les boutons Test et Submit\n• Écrit la majeure partie du modèle de données commun et ajouté la notation\n• Géré la version v1.0.0 et la livraison\n\nMes coéquipiers ont mené les parties professeur et administrateur ainsi que le vérificateur Docker isolé. Nous avons travaillé avec des pull requests, des contrôles automatisés et des rapports hebdomadaires.",
+        "ru": "Большинство курсов учат писать код. Debug GYM учит его чинить: преподаватели выдают программы с настоящими ошибками, студенты исправляют их в VS Code прямо в браузере, а сервер проверяет каждое исправление скрытыми тестами. Мы создали его вчетвером за десять недель в Университете Иннополис.\n\n• Разработал студенческую часть: панель, задания, практику и результаты\n• Встроил VS Code в браузер, с отдельным Docker-контейнером для каждой сессии\n• Участвовал в разработке нашего расширения VS Code с кнопками Test и Submit\n• Написал большую часть общей модели данных и добавил выставление оценок\n• Отвечал за релиз v1.0.0 и передачу проекта\n\nКоманда вела части преподавателя и администратора и изолированную проверку в Docker. Мы работали через pull request'ы, автоматические проверки и еженедельные отчёты."
+      },
+      "links": [
+        {
+          "label": {
+            "en": "Documentation website",
+            "ar": "موقع التوثيق",
+            "fr": "Site de documentation",
+            "ru": "Сайт документации"
+          },
+          "url": "https://team-ok-itpd.github.io/team-OK-itpd/"
+        },
+        {
+          "label": {
+            "en": "See the code",
+            "ar": "عرض الكود",
+            "fr": "Voir le code",
+            "ru": "Посмотреть код"
+          },
+          "url": "https://github.com/team-ok-ITPD/team-OK-itpd"
+        }
+      ],
+      "role": {
+        "en": "Full-stack developer and release owner, team of 4",
+        "ar": "مطور Full-stack ومسؤول الإصدار، فريق من 4",
+        "fr": "Développeur full-stack et responsable de version, équipe de 4",
+        "ru": "Full-stack разработчик, ответственный за релиз, команда из 4"
+      }
+    },
+    {
       "id": "olivia",
       "date": "2024-02",
       "image": "assets/images/projects/olivia.jpg",
